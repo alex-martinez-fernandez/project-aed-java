@@ -44,8 +44,29 @@ public class OutputKeyboard {
         }
     }
 
+    /** Shows all the data of a mouse, with its mutations, sterility and polygamy. */
+    public static void showMouse(Mouse m) {
+        System.out.println("Reference:    " + m.getMouseId());
+        System.out.println("Birth date:   " + m.getBirthDate());
+        System.out.println("Weight:       " + m.getWeight() + " g");
+        System.out.println("Sex:          " + m.getSex());
+        System.out.println("Temperature:  " + m.getTemperature() + " ºC");
+        System.out.println("Observations: " + m.getObservations());
+        System.out.println("Chromosome 1: " + m.getCr1().getType() + " mutated: " + yesNo(m.getCr1().isMutated()));
+        System.out.println("Chromosome 2: " + m.getCr2().getType() + " mutated: " + yesNo(m.getCr2().isMutated()));
+        System.out.println("Sterile:      " + yesNo(m.isSterile()));
+        System.out.println("Polygamous:   " + yesNo(m.isPolygamous()));
+    }
+
     /** Shows a message. */
     public static void showMessage(String message) {
         System.out.println(message);
+    }
+
+    private static String yesNo(boolean value) {
+        if (value) {
+            return "yes";
+        }
+        return "no";
     }
 }

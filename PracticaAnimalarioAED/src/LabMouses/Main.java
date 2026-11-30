@@ -230,17 +230,7 @@ public class Main {
         }
         String id = readLine("Reference code: ").trim();
         try {
-            Mouse m = population.getMouse(id);
-            System.out.println("Reference:    " + m.getMouseId());
-            System.out.println("Birth date:   " + m.getBirthDate());
-            System.out.println("Weight:       " + m.getWeight() + " g");
-            System.out.println("Sex:          " + m.getSex());
-            System.out.println("Temperature:  " + m.getTemperature() + " ºC");
-            System.out.println("Observations: " + m.getObservations());
-            System.out.println("Chromosome 1: " + m.getCr1().getType() + (m.getCr1().isMutated() ? " (mutated)" : " (not mutated)"));
-            System.out.println("Chromosome 2: " + m.getCr2().getType() + (m.getCr2().isMutated() ? " (mutated)" : " (not mutated)"));
-            System.out.println("Sterile:      " + (m.isSterile() ? "yes" : "no"));
-            System.out.println("Polygamous:   " + (m.isPolygamous() ? "yes" : "no"));
+            OutputKeyboard.showMouse(population.getMouse(id));
         } catch (IllegalArgumentException e) {
             // getMouse throws it when the id doesn't exist
             System.out.println("There is no mouse with the reference " + id + ".");
