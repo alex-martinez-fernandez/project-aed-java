@@ -1,10 +1,12 @@
 package LabMouses;
+
 import FileManager.*;
 import java.time.LocalDate;
 import java.util.Scanner;
 
 
 public class Main {
+    //implementation Scanner in the program
 
     private static final Scanner input = new Scanner(System.in);
     private static Population population = null;
@@ -32,7 +34,7 @@ public class Main {
     }
 
     private static void openPopulation() {
-        System.out.println("Pending implementation.");
+        OutputKeyboard.showMessage("Pending implementation.");
     }
 
 
@@ -42,9 +44,9 @@ public class Main {
         int days = readInt("Days in the lab: ");
         try {
             population = new Population(name, responsible, days);
-            System.out.println("Population created.");
+            OutputKeyboard.showMessage("Population created.");
         } catch (IllegalArgumentException e) {
-            System.out.println("Error: " + e.getMessage());
+            OutputKeyboard.showMessage("Error: " + e.getMessage());
         }
     }
     /**
@@ -55,7 +57,7 @@ public class Main {
      */
     private static void addMouse() {
         if (population == null) {
-            System.out.println("There is no active population.");
+            OutputKeyboard.showMessage("There is no active population.");
             return;
         }
         try {
@@ -81,32 +83,32 @@ public class Main {
             population.addMouse(mouse);
 
         } catch (Exception e) {
-            System.out.println("Mouse not added: " + e.getMessage());
+            OutputKeyboard.showMessage("Mouse not added: " + e.getMessage());
         }
     }
     private static void listMice() {
         if (population == null) {
-            System.out.println("There is no active population.");
+            OutputKeyboard.showMessage("There is no active population.");
             return;//sale del metodo
         }
         OutputKeyboard.showIds(population.getIds());
     }
     public static void deleteMouse() {
         if (population == null) {
-            System.out.println("There is no active population.");
+            OutputKeyboard.showMessage("There is no active population.");
             return;
         }
         if (population.getIds().length == 0) {
-            System.out.println("The population has no mice.");
+            OutputKeyboard.showMessage("The population has no mice.");
             return;
         }
         String id = readLine("Reference code of the mouse to delete: ").trim();
         try {
             population.deleteMouse(id);
-            System.out.println("Mouse " + id + " deleted.");
+            OutputKeyboard.showMessage("Mouse " + id + " deleted.");
         } catch (IllegalArgumentException e) {
             // deleteMouse throws it when the id doesn't exist: nothing is changed
-            System.out.println("There is no mouse with the reference " + id + ".");
+            OutputKeyboard.showMessage("There is no mouse with the reference " + id + ".");
         }
     }
 
@@ -120,11 +122,11 @@ public class Main {
      */
     private static void modifyMouse() {
         if (population == null) {
-            System.out.println("There is no active population.");
+            OutputKeyboard.showMessage("There is no active population.");
             return;
         }
         if (population.getIds().length == 0) {
-            System.out.println("The population has no mice.");
+            OutputKeyboard.showMessage("The population has no mice.");
             return;
         }
         String id = readLine("Reference code of the mouse to modify: ").trim();
@@ -132,7 +134,7 @@ public class Main {
         try {
             mouse = population.getMouse(id);
         } catch (IllegalArgumentException e) {
-            System.out.println("There is no mouse with the reference " + id + ".");
+            OutputKeyboard.showMessage("There is no mouse with the reference " + id + ".");
             return;
         }
 
@@ -145,23 +147,23 @@ public class Main {
             // so an invalid value never leaves the mouse in an incoherent state.
             try {
                 switch (option) {
-                    case 0 -> System.out.println("Back to the main menu.");
+                    case 0 -> OutputKeyboard.showMessage("Back to the main menu.");
                     case 1 -> {
                         String newId = readLine("New reference code: ").trim();
                         population.changeMouseId(mouse.getMouseId(), newId);
-                        System.out.println("Reference changed.");
+                        OutputKeyboard.showMessage("Reference changed.");
                     }
                     case 2 -> {
                         mouse.setWeight(readInt("New weight (g): "));
-                        System.out.println("Weight changed.");
+                        OutputKeyboard.showMessage("Weight changed.");
                     }
                     case 3 -> {
                         mouse.setTemperature(Float.parseFloat(readLine("New temperature (ºC): ")));
-                        System.out.println("Temperature changed.");
+                        OutputKeyboard.showMessage("Temperature changed.");
                     }
                     case 4 -> {
                         mouse.setObservations(readLine("New observations: "));
-                        System.out.println("Observations changed.");
+                        OutputKeyboard.showMessage("Observations changed.");
                     }
                     case 5 -> {
                         // birthDate is final: a new mouse is created with the new date
@@ -170,7 +172,7 @@ public class Main {
                                 mouse.getSex(), mouse.getTemperature(), mouse.getObservations(),
                                 mouse.getCr1(), mouse.getCr2());
                         mouse = replaceMouse(mouse, newMouse);
-                        System.out.println("Birth date changed.");
+                        OutputKeyboard.showMessage("Birth date changed.");
                     }
                     case 6 -> {
                         // sex and chromosomes are final: a new mouse is created.
@@ -184,13 +186,13 @@ public class Main {
                         Mouse newMouse = new Mouse(mouse.getMouseId(), mouse.getBirthDate(), mouse.getWeight(),
                                 newSex, mouse.getTemperature(), mouse.getObservations(), cr1, cr2);
                         mouse = replaceMouse(mouse, newMouse);
-                        System.out.println("Sex and chromosomes changed.");
+                        OutputKeyboard.showMessage("Sex and chromosomes changed.");
                     }
-                    default -> System.out.println("Invalid option.");
+                    default -> OutputKeyboard.showMessage("Invalid option.");
                 }
             } catch (Exception e) {
                 // wrong formats (number, date) and the validations of Mouse/Population
-                System.out.println("Change rejected: " + e.getMessage());
+                OutputKeyboard.showMessage("Change rejected: " + e.getMessage());
             }
         } while (option != 0);
     }
@@ -213,11 +215,11 @@ public class Main {
 
     private static void showMouse() {
         if (population == null) {
-            System.out.println("There is no active population.");
+            OutputKeyboard.showMessage("There is no active population.");
             return;
         }
         if (population.getIds().length == 0) {
-            System.out.println("The population has no mice.");
+            OutputKeyboard.showMessage("The population has no mice.");
             return;
         }
         String id = readLine("Reference code: ").trim();
@@ -225,16 +227,16 @@ public class Main {
             OutputKeyboard.showMouse(population.getMouse(id));
         } catch (IllegalArgumentException e) {
             // getMouse throws it when the id doesn't exist
-            System.out.println("There is no mouse with the reference " + id + ".");
+            OutputKeyboard.showMessage("There is no mouse with the reference " + id + ".");
         }
     }
 
     private static void save() {
-        System.out.println("Pending implementation.");
+        OutputKeyboard.showMessage("Pending implementation.");
     }
 
     private static void saveAs() {
-        System.out.println("Pending implementation.");
+        OutputKeyboard.showMessage("Pending implementation.");
     }
 
     /**
