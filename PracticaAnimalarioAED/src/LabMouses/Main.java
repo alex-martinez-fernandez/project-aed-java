@@ -1,14 +1,10 @@
 package LabMouses;
-
 import FileManager.*;
 import java.time.LocalDate;
-import java.util.Scanner;
 
 
 public class Main {
-    //implementation Scanner in the program
 
-    private static final Scanner input = new Scanner(System.in);
     private static Population population = null;
 
 
@@ -39,8 +35,8 @@ public class Main {
 
 
     private static void createPopulation() {
-        String name = readLine("Name: ");
-        String responsible = readLine("Person in charge: ");
+        String name = InputKeyboard.readText("Name: ");
+        String responsible = InputKeyboard.readText("Person in charge: ");
         int days = readInt("Days in the lab: ");
         try {
             population = new Population(name, responsible, days);
@@ -61,23 +57,23 @@ public class Main {
             return;
         }
         try {
-            String id = readLine("Reference code: ");
-            LocalDate birthDate = LocalDate.parse(readLine("Birth date (YYYY-MM-DD): "));
+            String id = InputKeyboard.readText("Reference code: ");
+            LocalDate birthDate = LocalDate.parse(InputKeyboard.readText("Birth date (YYYY-MM-DD): "));
 
             int weight = readInt("Weight (g): ");
 
-            float temperature = Float.parseFloat(readLine("Temperature (ºC): ")); // when you compute a bad
+            float temperature = Float.parseFloat(InputKeyboard.readText("Temperature (ºC): ")); // when you compute a bad
             // temperature the program doesn't stops
-            String observations = readLine("Observations: ");
+            String observations = InputKeyboard.readText("Observations: ");
 
-            Sex sex = readLine("Sex (M/F): ").equalsIgnoreCase("M") ? Sex.Male : Sex.Female;
+            Sex sex = InputKeyboard.readText("Sex (M/F): ").equalsIgnoreCase("M") ? Sex.Male : Sex.Female;
 
             Chromosome cr1 = new Chromosome(ChromosomeType.X,
-                    readLine("Is the first X mutated? (y/n): ").equalsIgnoreCase("y"));
+                    InputKeyboard.readText("Is the first X mutated? (y/n): ").equalsIgnoreCase("y"));
 
             ChromosomeType secondType = (sex == Sex.Male) ? ChromosomeType.Y : ChromosomeType.X;
             Chromosome cr2 = new Chromosome(secondType,
-                    readLine("Is the second chromosome mutated? (y/n): ").equalsIgnoreCase("y"));
+                    InputKeyboard.readText("Is the second chromosome mutated? (y/n): ").equalsIgnoreCase("y"));
 
             Mouse mouse = new Mouse(id, birthDate, weight, sex, temperature, observations, cr1, cr2);
             population.addMouse(mouse);
@@ -102,7 +98,7 @@ public class Main {
             OutputKeyboard.showMessage("The population has no mice.");
             return;
         }
-        String id = readLine("Reference code of the mouse to delete: ").trim();
+        String id = InputKeyboard.readText("Reference code of the mouse to delete: ").trim();
         try {
             population.deleteMouse(id);
             OutputKeyboard.showMessage("Mouse " + id + " deleted.");
@@ -129,7 +125,7 @@ public class Main {
             OutputKeyboard.showMessage("The population has no mice.");
             return;
         }
-        String id = readLine("Reference code of the mouse to modify: ").trim();
+        String id = InputKeyboard.readText("Reference code of the mouse to modify: ").trim();
         Mouse mouse;
         try {
             mouse = population.getMouse(id);
@@ -149,7 +145,7 @@ public class Main {
                 switch (option) {
                     case 0 -> OutputKeyboard.showMessage("Back to the main menu.");
                     case 1 -> {
-                        String newId = readLine("New reference code: ").trim();
+                        String newId = InputKeyboard.readText("New reference code: ").trim();
                         population.changeMouseId(mouse.getMouseId(), newId);
                         OutputKeyboard.showMessage("Reference changed.");
                     }
@@ -158,16 +154,16 @@ public class Main {
                         OutputKeyboard.showMessage("Weight changed.");
                     }
                     case 3 -> {
-                        mouse.setTemperature(Float.parseFloat(readLine("New temperature (ºC): ")));
+                        mouse.setTemperature(Float.parseFloat(InputKeyboard.readText("New temperature (ºC): ")));
                         OutputKeyboard.showMessage("Temperature changed.");
                     }
                     case 4 -> {
-                        mouse.setObservations(readLine("New observations: "));
+                        mouse.setObservations(InputKeyboard.readText("New observations: "));
                         OutputKeyboard.showMessage("Observations changed.");
                     }
                     case 5 -> {
                         // birthDate is final: a new mouse is created with the new date
-                        LocalDate newDate = LocalDate.parse(readLine("New birth date (YYYY-MM-DD): "));
+                        LocalDate newDate = LocalDate.parse(InputKeyboard.readText("New birth date (YYYY-MM-DD): "));
                         Mouse newMouse = new Mouse(mouse.getMouseId(), newDate, mouse.getWeight(),
                                 mouse.getSex(), mouse.getTemperature(), mouse.getObservations(),
                                 mouse.getCr1(), mouse.getCr2());
@@ -177,12 +173,12 @@ public class Main {
                     case 6 -> {
                         // sex and chromosomes are final: a new mouse is created.
                         // The chromosomes are asked again so they match the new sex (XY or XX).
-                        Sex newSex = readLine("New sex (M/F): ").equalsIgnoreCase("M") ? Sex.Male : Sex.Female;
+                        Sex newSex = InputKeyboard.readText("New sex (M/F): ").equalsIgnoreCase("M") ? Sex.Male : Sex.Female;
                         Chromosome cr1 = new Chromosome(ChromosomeType.X,
-                                readLine("Is the first X mutated? (y/n): ").equalsIgnoreCase("y"));
+                                InputKeyboard.readText("Is the first X mutated? (y/n): ").equalsIgnoreCase("y"));
                         ChromosomeType secondType = (newSex == Sex.Male) ? ChromosomeType.Y : ChromosomeType.X;
                         Chromosome cr2 = new Chromosome(secondType,
-                                readLine("Is the second chromosome mutated? (y/n): ").equalsIgnoreCase("y"));
+                                InputKeyboard.readText("Is the second chromosome mutated? (y/n): ").equalsIgnoreCase("y"));
                         Mouse newMouse = new Mouse(mouse.getMouseId(), mouse.getBirthDate(), mouse.getWeight(),
                                 newSex, mouse.getTemperature(), mouse.getObservations(), cr1, cr2);
                         mouse = replaceMouse(mouse, newMouse);
@@ -222,7 +218,7 @@ public class Main {
             OutputKeyboard.showMessage("The population has no mice.");
             return;
         }
-        String id = readLine("Reference code: ").trim();
+        String id = InputKeyboard.readText("Reference code: ").trim();
         try {
             OutputKeyboard.showMouse(population.getMouse(id));
         } catch (IllegalArgumentException e) {
@@ -239,30 +235,10 @@ public class Main {
         OutputKeyboard.showMessage("Pending implementation.");
     }
 
-    /**
-     * Shows a message and reads one whole line from the console.
-     * Always using nextLine() (never nextInt()) avoids the classic Scanner
-     * problem of a leftover line break. hasNextLine() returns false at the
-     * end of the input (Ctrl+D / Ctrl+Z); without this check nextLine()
-     * would throw NoSuchElementException.
-     *
-     * @param message text shown before reading
-     * @return the line typed by the user, without the line break
-     */
-    private static String readLine(String message) {
-        System.out.print(message);
-        if (!input.hasNextLine()) {           // end of input: no more lines will come
-            System.out.println();
-            System.out.println("End of input. Goodbye!");
-            System.exit(0);
-        }
-        return input.nextLine();
-    }
-
     private static int readInt(String message) {
         while (true) {
             try {
-                return Integer.parseInt(readLine(message).trim());
+                return Integer.parseInt(InputKeyboard.readText(message).trim());
             } catch (NumberFormatException e) {
                 System.out.println("Please enter an integer number.");
             }

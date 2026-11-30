@@ -1,0 +1,22 @@
+package FileManager;
+
+import java.util.Scanner;
+
+/**
+ * Reads data from the keyboard and builds the objects of the model with it.
+ * If the user writes something with a wrong format (a word instead of a
+ * number, a wrong date...), the question is repeated. The rules of the
+ * model (temperature range, unique code...) are checked by the constructors
+ * of Mouse and Population.
+ */
+public class InputKeyboard {
+
+    /** Only one Scanner for the whole program. It is not closed: it would close System.in. */
+    private static final Scanner input = new Scanner(System.in);
+
+    /** Shows a message and reads a whole line. */
+    public static String readText(String message) {
+        System.out.print(message);
+        return input.nextLine();
+    }
+}
