@@ -8,6 +8,32 @@ import LabMouses.*;
  */
 public class OutputKeyboard {
 
+
+    /**
+     * Shows the main menu and the state of the program.
+     *
+     * @param population active population, or null if there is none
+     */
+    public static void showMainMenu(Population population) {
+        System.out.println();
+        System.out.println("LAB MOUSES MENU");
+        if (population == null) {
+            System.out.println("No active population");
+        } else {
+            System.out.println("Active population: " + population.getIds().length + " mice");
+        }
+        System.out.println("0. Exit");
+        System.out.println("1. Open population");
+        System.out.println("2. Create population");
+        System.out.println("3. Add mouse");
+        System.out.println("4. List mice");
+        System.out.println("5. Delete mouse");
+        System.out.println("6. Modify mouse");
+        System.out.println("7. Show mouse");
+        System.out.println("8. Save");
+        System.out.println("9. Save as");
+    }
+
     /** Shows a message. */
     public static void showMessage(String message) {
         System.out.println(message);
