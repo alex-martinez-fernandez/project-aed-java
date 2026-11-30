@@ -138,15 +138,7 @@ public class Main {
 
         int option;
         do {
-            System.out.println();
-            System.out.println("Modifying " + mouse);
-            System.out.println("1. Reference code");
-            System.out.println("2. Weight");
-            System.out.println("3. Temperature");
-            System.out.println("4. Observations");
-            System.out.println("5. Birth date");
-            System.out.println("6. Sex and chromosomes");
-            System.out.println("0. Back");
+            OutputKeyboard.showModifyMenu(mouse);
             option = readInt("Choose an option: ");
 
             // Each new value is validated before the mouse is changed,

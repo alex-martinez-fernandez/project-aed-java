@@ -34,6 +34,19 @@ public class OutputKeyboard {
         System.out.println("9. Save as");
     }
 
+    /** Shows the submenu to modify a mouse. */
+    public static void showModifyMenu(Mouse mouse) {
+        System.out.println();
+        System.out.println("Modifying " + mouse);
+        System.out.println("1. Reference code");
+        System.out.println("2. Weight");
+        System.out.println("3. Temperature");
+        System.out.println("4. Observations");
+        System.out.println("5. Birth date");
+        System.out.println("6. Sex and chromosomes");
+        System.out.println("0. Back");
+    }
+
     /** Shows the reference codes, one per line. */
     public static void showIds(String[] ids) {
         if (ids.length == 0) {
