@@ -89,13 +89,7 @@ public class Main {
             System.out.println("There is no active population.");
             return;//sale del metodo
         }
-        String[] ids = population.getIds();
-        if (ids.length == 0) {
-            System.out.println("The population has no mice.");
-        }
-        for (String id : ids) {
-            System.out.println(" - " + id);
-        }
+        OutputKeyboard.showIds(population.getIds());
     }
     public static void deleteMouse() {
         if (population == null) {

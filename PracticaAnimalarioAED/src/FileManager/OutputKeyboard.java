@@ -34,6 +34,16 @@ public class OutputKeyboard {
         System.out.println("9. Save as");
     }
 
+    /** Shows the reference codes, one per line. */
+    public static void showIds(String[] ids) {
+        if (ids.length == 0) {
+            System.out.println("The population has no mice.");
+        }
+        for (String id : ids) {
+            System.out.println(" - " + id);
+        }
+    }
+
     /** Shows a message. */
     public static void showMessage(String message) {
         System.out.println(message);
