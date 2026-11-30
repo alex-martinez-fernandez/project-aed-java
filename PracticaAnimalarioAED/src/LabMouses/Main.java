@@ -59,7 +59,7 @@ public class Main {
         }
         try {
             String id = InputKeyboard.readText("Reference code: ");
-            LocalDate birthDate = LocalDate.parse(InputKeyboard.readText("Birth date (YYYY-MM-DD): "));
+            LocalDate birthDate = InputKeyboard.readDate("Birth date (YYYY-MM-DD): ");
 
             int weight = InputKeyboard.readInt("Weight (g): ");
 

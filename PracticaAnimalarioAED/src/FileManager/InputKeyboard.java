@@ -1,5 +1,7 @@
 package FileManager;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 /**
@@ -40,6 +42,18 @@ public class InputKeyboard {
                 return Float.parseFloat(text.trim());
             } catch (NumberFormatException e) {
                 System.out.println("\"" + text + "\" is not a number, try again (use a dot: 37.5).");
+            }
+        }
+    }
+
+    /** Reads a date with format YYYY-MM-DD. */
+    public static LocalDate readDate(String message) {
+        while (true) {
+            String text = readText(message);
+            try {
+                return LocalDate.parse(text.trim());
+            } catch (DateTimeParseException e) {
+                System.out.println("\"" + text + "\" is not a valid date, try again (YYYY-MM-DD).");
             }
         }
     }
