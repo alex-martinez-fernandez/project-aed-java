@@ -1,5 +1,5 @@
 package LabMouses;
-
+import FileManager.*;
 import java.time.LocalDate;
 import java.util.Scanner;
 
@@ -16,7 +16,7 @@ public class Main {
             printmenu();
             option = readInt("Choose an option: ");
             switch (option) {
-                case 0 -> System.out.println("Goodbye!");
+                case 0 -> OutputKeyboard.showMessage("Goodbye!");
                 case 1 -> openPopulation();
                 case 2 -> createPopulation();
                 case 3 -> addMouse();
@@ -26,7 +26,7 @@ public class Main {
                 case 7 -> showMouse();
                 case 8 -> save();
                 case 9 -> saveAs();
-                default -> System.out.println("Invalid option.");
+                default -> OutputKeyboard.showMessage("Invalid option.");
             }
         } while (option != 0);
     }
