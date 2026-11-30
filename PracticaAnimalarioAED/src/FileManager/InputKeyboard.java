@@ -31,4 +31,16 @@ public class InputKeyboard {
             }
         }
     }
+
+    /** Reads a decimal number */
+    public static float readFloat(String message) {
+        while (true) {
+            String text = readText(message);
+            try {
+                return Float.parseFloat(text.trim());
+            } catch (NumberFormatException e) {
+                System.out.println("\"" + text + "\" is not a number, try again (use a dot: 37.5).");
+            }
+        }
+    }
 }

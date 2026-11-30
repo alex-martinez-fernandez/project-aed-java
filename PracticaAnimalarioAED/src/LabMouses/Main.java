@@ -63,8 +63,7 @@ public class Main {
 
             int weight = InputKeyboard.readInt("Weight (g): ");
 
-            float temperature = Float.parseFloat(InputKeyboard.readText("Temperature (ºC): ")); // when you compute a bad
-            // temperature the program doesn't stops
+            float temperature = InputKeyboard.readFloat("Temperature (ºC): ");
             String observations = InputKeyboard.readText("Observations: ");
 
             Sex sex = InputKeyboard.readText("Sex (M/F): ").equalsIgnoreCase("M") ? Sex.Male : Sex.Female;
