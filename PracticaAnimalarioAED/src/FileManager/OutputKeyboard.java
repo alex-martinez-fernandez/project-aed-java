@@ -1,11 +1,15 @@
 package FileManager;
 import LabMouses.*;
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
 
+/**
+ * Shows information on the screen: menus, mice and messages.
+ * All the System.out of the user interface is here, so the main only
+ * decides what to do and the model classes don't print anything.
+ */
 public class OutputKeyboard {
+
+    /** Shows a message. */
+    public static void showMessage(String message) {
+        System.out.println(message);
+    }
 }
