@@ -1,5 +1,6 @@
 package LabMouses;
 import FileManager.*;
+
 import java.time.LocalDate;
 
 
@@ -12,7 +13,7 @@ public class Main {
         int option;
         do {
             OutputKeyboard.showMainMenu(population);
-            option = readInt("Choose an option: ");
+            option = InputKeyboard.readInt("Choose an option: ");
             switch (option) {
                 case 0 -> OutputKeyboard.showMessage("Goodbye!");
                 case 1 -> openPopulation();
@@ -37,7 +38,7 @@ public class Main {
     private static void createPopulation() {
         String name = InputKeyboard.readText("Name: ");
         String responsible = InputKeyboard.readText("Person in charge: ");
-        int days = readInt("Days in the lab: ");
+        int days = InputKeyboard.readInt("Days in the lab: ");
         try {
             population = new Population(name, responsible, days);
             OutputKeyboard.showMessage("Population created.");
@@ -60,7 +61,7 @@ public class Main {
             String id = InputKeyboard.readText("Reference code: ");
             LocalDate birthDate = LocalDate.parse(InputKeyboard.readText("Birth date (YYYY-MM-DD): "));
 
-            int weight = readInt("Weight (g): ");
+            int weight = InputKeyboard.readInt("Weight (g): ");
 
             float temperature = Float.parseFloat(InputKeyboard.readText("Temperature (ºC): ")); // when you compute a bad
             // temperature the program doesn't stops
@@ -137,7 +138,7 @@ public class Main {
         int option;
         do {
             OutputKeyboard.showModifyMenu(mouse);
-            option = readInt("Choose an option: ");
+            option = InputKeyboard.readInt("Choose an option: ");
 
             // Each new value is validated before the mouse is changed,
             // so an invalid value never leaves the mouse in an incoherent state.
@@ -150,7 +151,7 @@ public class Main {
                         OutputKeyboard.showMessage("Reference changed.");
                     }
                     case 2 -> {
-                        mouse.setWeight(readInt("New weight (g): "));
+                        mouse.setWeight(InputKeyboard.readInt("New weight (g): "));
                         OutputKeyboard.showMessage("Weight changed.");
                     }
                     case 3 -> {
@@ -235,13 +236,4 @@ public class Main {
         OutputKeyboard.showMessage("Pending implementation.");
     }
 
-    private static int readInt(String message) {
-        while (true) {
-            try {
-                return Integer.parseInt(InputKeyboard.readText(message).trim());
-            } catch (NumberFormatException e) {
-                System.out.println("Please enter an integer number.");
-            }
-        }
-    }
 }

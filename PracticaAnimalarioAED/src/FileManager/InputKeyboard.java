@@ -19,4 +19,16 @@ public class InputKeyboard {
         System.out.print(message);
         return input.nextLine();
     }
+
+    /** Reads an integer. It asks again until the text is a valid integer. */
+    public static int readInt(String message) {
+        while (true) {
+            String text = readText(message);
+            try {
+                return Integer.parseInt(text.trim());
+            } catch (NumberFormatException e) {
+                System.out.println("\"" + text + "\" is not an integer, try again.");
+            }
+        }
+    }
 }
