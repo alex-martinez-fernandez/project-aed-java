@@ -133,6 +133,24 @@ public class Population {
         mouse.setMouseId(newId);
     }
 
+
+    /*
+     * Only getters (no setters) for the data of the population: OutputFile needs
+    * to read them to save the population, but nobody outside the class can
+    * change them, so the validations of the constructor always hold.
+     */
+    public String getName() {
+    return name;
+    }
+
+    public String getResponsible() {
+    return responsible;
+    }
+
+    public int getDaysInLab() {
+    return daysInLab;
+    }
+
     /**
      * Returns the reference codes of the mice in the population. The array is
      * not received as a parameter because it is already an attribute of the class.
