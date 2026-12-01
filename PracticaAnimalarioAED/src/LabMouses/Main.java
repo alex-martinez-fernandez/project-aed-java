@@ -68,12 +68,13 @@ public class Main {
 
             Sex sex = InputKeyboard.readSex("Sex (M/F): ");
 
-            Chromosome cr1 = new Chromosome(ChromosomeType.X,
-                    InputKeyboard.readYesNo("Is the first X mutated? (y/n): "));
-
-            ChromosomeType secondType = (sex == Sex.Male) ? ChromosomeType.Y : ChromosomeType.X;
-            Chromosome cr2 = new Chromosome(secondType,
-                    InputKeyboard.readYesNo("Is the second chromosome mutated? (y/n): "));
+            Chromosome cr1 = InputKeyboard.getChromosome(ChromosomeType.X, "first X");
+            Chromosome cr2;
+            if (sex == Sex.Male) {
+                cr2 = InputKeyboard.getChromosome(ChromosomeType.Y, "Y");
+            } else {
+                cr2 = InputKeyboard.getChromosome(ChromosomeType.X, "second X");
+            }
 
             Mouse mouse = new Mouse(id, birthDate, weight, sex, temperature, observations, cr1, cr2);
             population.addMouse(mouse);
@@ -173,12 +174,17 @@ public class Main {
                     case 6 -> {
                         // sex and chromosomes are final: a new mouse is created.
                         // The chromosomes are asked again so they match the new sex (XY or XX).
-                        Sex newSex = InputKeyboard.readText("New sex (M/F): ").equalsIgnoreCase("M") ? Sex.Male : Sex.Female;
-                        Chromosome cr1 = new Chromosome(ChromosomeType.X,
-                                InputKeyboard.readText("Is the first X mutated? (y/n): ").equalsIgnoreCase("y"));
-                        ChromosomeType secondType = (newSex == Sex.Male) ? ChromosomeType.Y : ChromosomeType.X;
-                        Chromosome cr2 = new Chromosome(secondType,
-                                InputKeyboard.readText("Is the second chromosome mutated? (y/n): ").equalsIgnoreCase("y"));
+                        // sex and chromosomes are final: a new mouse is created.
+                        // The chromosomes are asked again so they match the new sex (XY or XX).
+                        // The chromosomes are asked again so they match the new sex (XY or XX).
+                        Sex newSex = InputKeyboard.readSex("New sex (M/F): ");
+                        Chromosome cr1 = InputKeyboard.getChromosome(ChromosomeType.X, "first X");
+                        Chromosome cr2;
+                        if (newSex == Sex.Male) {
+                            cr2 = InputKeyboard.getChromosome(ChromosomeType.Y, "Y");
+                        } else {
+                            cr2 = InputKeyboard.getChromosome(ChromosomeType.X, "second X");
+                        }
                         Mouse newMouse = new Mouse(mouse.getMouseId(), mouse.getBirthDate(), mouse.getWeight(),
                                 newSex, mouse.getTemperature(), mouse.getObservations(), cr1, cr2);
                         mouse = replaceMouse(mouse, newMouse);

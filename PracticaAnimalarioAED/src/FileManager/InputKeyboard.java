@@ -85,4 +85,16 @@ public class InputKeyboard {
             System.out.println("Answer M or F.");
         }
     }
+    /**
+     * Asks if a chromosome is mutated and creates it. The type is not asked:
+     * it depends on the sex, so it is decided by the program and the user
+     * can't create an impossible configuration.
+     *
+     * @param type type of the chromosome (X or Y)
+     * @param name name shown in the question, e.g. "first X"
+     */
+    public static Chromosome getChromosome(ChromosomeType type, String name) {
+        boolean mutated = readYesNo("Is the " + name + " chromosome mutated? (y/n): ");
+        return new Chromosome(type, mutated);
+    }
 }
