@@ -1,4 +1,5 @@
 package LabMouses;
+
 import FileManager.*;
 
 import java.time.LocalDate;
@@ -35,7 +36,6 @@ public class Main {
     }
 
 
-
     private static void createPopulation() {
         try {
             population = InputKeyboard.getPopulationFromKeyboard();
@@ -49,39 +49,20 @@ public class Main {
      * population. If any value is invalid or the reference is already used,
      * the mouse is not added.
      */
-    /**
-     * Asks for the data and mutations of a mouse and adds it to the active
-     * population. If any value is invalid or the reference is already used,
-     * the mouse is not added.
-     */
     private static void addMouse() {
-        if (population == null) {
-            OutputKeyboard.showMessage("There is no active population.");
-            return;
-        }
+        if (!checkPopulation(false)) return;
         try {
             population.addMouse(InputKeyboard.getMouseFromKeyboard());
         } catch (IllegalArgumentException | ArrayIndexOutOfBoundsException e) {
             OutputKeyboard.showMessage("Mouse not added: " + e.getMessage());
         }
     }
-    
     private static void listMice() {
-        if (population == null) {
-            OutputKeyboard.showMessage("There is no active population.");
-            return;//sale del metodo
-        }
+        if (!checkPopulation(false)) return;
         OutputKeyboard.showIds(population.getIds());
     }
     public static void deleteMouse() {
-        if (population == null) {
-            OutputKeyboard.showMessage("There is no active population.");
-            return;
-        }
-        if (population.getIds().length == 0) {
-            OutputKeyboard.showMessage("The population has no mice.");
-            return;
-        }
+        if (!checkPopulation(true)) return;
         String id = InputKeyboard.readText("Reference code of the mouse to delete: ").trim();
         try {
             population.deleteMouse(id);
@@ -101,14 +82,7 @@ public class Main {
      * changes, the chromosomes are asked again so they match the new sex.
      */
     private static void modifyMouse() {
-        if (population == null) {
-            OutputKeyboard.showMessage("There is no active population.");
-            return;
-        }
-        if (population.getIds().length == 0) {
-            OutputKeyboard.showMessage("The population has no mice.");
-            return;
-        }
+        if (!checkPopulation(true)) return;
         String id = InputKeyboard.readText("Reference code of the mouse to modify: ").trim();
         Mouse mouse;
         try {
@@ -138,7 +112,7 @@ public class Main {
                         OutputKeyboard.showMessage("Weight changed.");
                     }
                     case 3 -> {
-                        mouse.setTemperature(Float.parseFloat(InputKeyboard.readText("New temperature (ºC): ")));
+                        mouse.setTemperature(InputKeyboard.readFloat("New temperature (ºC): "));
                         OutputKeyboard.showMessage("Temperature changed.");
                     }
                     case 4 -> {
@@ -147,7 +121,7 @@ public class Main {
                     }
                     case 5 -> {
                         // birthDate is final: a new mouse is created with the new date
-                        LocalDate newDate = LocalDate.parse(InputKeyboard.readText("New birth date (YYYY-MM-DD): "));
+                        LocalDate newDate = InputKeyboard.readDate("New birth date (YYYY-MM-DD): ");
                         Mouse newMouse = new Mouse(mouse.getMouseId(), newDate, mouse.getWeight(),
                                 mouse.getSex(), mouse.getTemperature(), mouse.getObservations(),
                                 mouse.getCr1(), mouse.getCr2());
@@ -156,9 +130,6 @@ public class Main {
                     }
                     case 6 -> {
                         // sex and chromosomes are final: a new mouse is created.
-                        // The chromosomes are asked again so they match the new sex (XY or XX).
-                        // sex and chromosomes are final: a new mouse is created.
-                        // The chromosomes are asked again so they match the new sex (XY or XX).
                         // The chromosomes are asked again so they match the new sex (XY or XX).
                         Sex newSex = InputKeyboard.readSex("New sex (M/F): ");
                         Chromosome cr1 = InputKeyboard.getChromosome(ChromosomeType.X, "first X");
@@ -199,14 +170,7 @@ public class Main {
     }
 
     private static void showMouse() {
-        if (population == null) {
-            OutputKeyboard.showMessage("There is no active population.");
-            return;
-        }
-        if (population.getIds().length == 0) {
-            OutputKeyboard.showMessage("The population has no mice.");
-            return;
-        }
+        if (!checkPopulation(true)) return;
         String id = InputKeyboard.readText("Reference code: ").trim();
         try {
             OutputKeyboard.showMouse(population.getMouse(id));
@@ -224,4 +188,23 @@ public class Main {
         OutputKeyboard.showMessage("Pending implementation.");
     }
 
+    /**
+     * Checks that there is an active population (and, if asked, that it has
+     * mice) and tells the user if not. It replaces the same checks that were
+     * repeated at the beginning of almost every option.
+     *
+     * @param needsMice {@code true} if the option needs at least one mouse
+     * @return {@code true} if the option can go on
+     */
+    private static boolean checkPopulation(boolean needsMice) {
+        if (population == null) {
+            OutputKeyboard.showMessage("There is no active population.");
+            return false;
+        }
+        if (needsMice && population.getIds().length == 0) {
+            OutputKeyboard.showMessage("The population has no mice.");
+            return false;
+        }
+        return true;
+    }
 }
