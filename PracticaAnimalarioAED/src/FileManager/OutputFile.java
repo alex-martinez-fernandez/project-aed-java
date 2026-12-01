@@ -1,4 +1,11 @@
 package FileManager;
+import LabMouses.*;
+
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 public class OutputFile {
 
@@ -12,5 +19,28 @@ public class OutputFile {
     /** The same delimiter as a String, to join texts with + */
     // we have ultiple options : Github comment to explain our decision
     static final String SEP = String.valueOf(DELIMITER);
+
+    /**
+     * Saves the population in the file. If the file exists, it is overwritten.
+     * It doesn't catch the IOException: the main decides what to tell the user.
+     *
+     * @param population population to save (it can have no mice)
+     * @param file       file where it is saved
+     * @throws IOException if the file can't be written (folder doesn't exist, no permissions...)
+     */
+    public static void savePopulationInFile(Population population, File file) throws IOException {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(file, StandardCharsets.UTF_8))) {
+            bw.write(HEADER);
+            bw.newLine();
+            bw.write(populationToCSV(population));
+            bw.newLine();
+        } //java llama solo a bw.close();
+    }
+
+    /** Population -> POBLACION row. The 9 columns of the mouse are left empty. */
+    private static String populationToCSV(Population p) {
+        return "POBLACION" + SEP + p.getName() + SEP + p.getResponsible() + SEP
+                + p.getDaysInLab() + ";;;;;;;;;";
+    }
 
 }
