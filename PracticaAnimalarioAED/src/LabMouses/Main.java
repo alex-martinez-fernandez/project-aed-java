@@ -48,9 +48,13 @@ public class Main {
     }
     /**
      * Asks for the data and mutations of a mouse and adds it to the active
-     * population. The second chromosome is created as Y or X depending on the
-     * sex, so the user can't build an invalid configuration. If any value is
-     * invalid or the reference is already used, the mouse is not added.
+     * population. If any value is invalid or the reference is already used,
+     * the mouse is not added.
+     */
+    /**
+     * Asks for the data and mutations of a mouse and adds it to the active
+     * population. If any value is invalid or the reference is already used,
+     * the mouse is not added.
      */
     private static void addMouse() {
         if (population == null) {
@@ -58,31 +62,12 @@ public class Main {
             return;
         }
         try {
-            String id = InputKeyboard.readText("Reference code: ");
-            LocalDate birthDate = InputKeyboard.readDate("Birth date (YYYY-MM-DD): ");
-
-            int weight = InputKeyboard.readInt("Weight (g): ");
-
-            float temperature = InputKeyboard.readFloat("Temperature (ºC): ");
-            String observations = InputKeyboard.readText("Observations: ");
-
-            Sex sex = InputKeyboard.readSex("Sex (M/F): ");
-
-            Chromosome cr1 = InputKeyboard.getChromosome(ChromosomeType.X, "first X");
-            Chromosome cr2;
-            if (sex == Sex.Male) {
-                cr2 = InputKeyboard.getChromosome(ChromosomeType.Y, "Y");
-            } else {
-                cr2 = InputKeyboard.getChromosome(ChromosomeType.X, "second X");
-            }
-
-            Mouse mouse = new Mouse(id, birthDate, weight, sex, temperature, observations, cr1, cr2);
-            population.addMouse(mouse);
-
-        } catch (Exception e) {
+            population.addMouse(InputKeyboard.getMouseFromKeyboard());
+        } catch (IllegalArgumentException | ArrayIndexOutOfBoundsException e) {
             OutputKeyboard.showMessage("Mouse not added: " + e.getMessage());
         }
     }
+    
     private static void listMice() {
         if (population == null) {
             OutputKeyboard.showMessage("There is no active population.");

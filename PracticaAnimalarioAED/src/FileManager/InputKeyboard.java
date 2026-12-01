@@ -97,4 +97,28 @@ public class InputKeyboard {
         boolean mutated = readYesNo("Is the " + name + " chromosome mutated? (y/n): ");
         return new Chromosome(type, mutated);
     }
+    /**
+     * Asks for the data of a mouse and creates it.
+     *
+     * @throws IllegalArgumentException if a value is not valid for Mouse
+     */
+    public static Mouse getMouseFromKeyboard() {
+        String id = readText("Reference code: ");
+        LocalDate birthDate = readDate("Birth date (YYYY-MM-DD): ");
+        int weight = readInt("Weight (g): ");
+        float temperature = readFloat("Temperature (ºC): ");
+        String observations = readText("Observations: ");
+        Sex sex = readSex("Sex (M/F): ");
+
+        Chromosome cr1 = getChromosome(ChromosomeType.X, "first X");
+        Chromosome cr2;
+        if (sex == Sex.Male) {
+            cr2 = getChromosome(ChromosomeType.Y, "Y");
+        } else {
+            cr2 = getChromosome(ChromosomeType.X, "second X");
+        }
+        return new Mouse(id, birthDate, weight, sex, temperature, observations, cr1, cr2);
+    }
+
+
 }
