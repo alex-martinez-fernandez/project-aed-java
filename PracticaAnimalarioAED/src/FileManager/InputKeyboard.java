@@ -1,4 +1,5 @@
 package FileManager;
+import LabMouses.*;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -55,6 +56,33 @@ public class InputKeyboard {
             } catch (DateTimeParseException e) {
                 System.out.println("\"" + text + "\" is not a valid date, try again (YYYY-MM-DD).");
             }
+        }
+    }
+    /** Reads y or n. Anything else is asked again. */
+    public static boolean readYesNo(String message) {
+        while (true) {
+            String text = readText(message).trim();
+            if (text.equalsIgnoreCase("y")) {
+                return true;
+            }
+            if (text.equalsIgnoreCase("n")) {
+                return false;
+            }
+            System.out.println("Answer y or n.");
+        }
+    }
+
+    /** Reads M (male) or F (female). Anything else is asked again. */
+    public static Sex readSex(String message) {
+        while (true) {
+            String text = readText(message).trim();
+            if (text.equalsIgnoreCase("M")) {
+                return Sex.Male;
+            }
+            if (text.equalsIgnoreCase("F")) {
+                return Sex.Female;
+            }
+            System.out.println("Answer M or F.");
         }
     }
 }

@@ -66,14 +66,14 @@ public class Main {
             float temperature = InputKeyboard.readFloat("Temperature (ºC): ");
             String observations = InputKeyboard.readText("Observations: ");
 
-            Sex sex = InputKeyboard.readText("Sex (M/F): ").equalsIgnoreCase("M") ? Sex.Male : Sex.Female;
+            Sex sex = InputKeyboard.readSex("Sex (M/F): ");
 
             Chromosome cr1 = new Chromosome(ChromosomeType.X,
-                    InputKeyboard.readText("Is the first X mutated? (y/n): ").equalsIgnoreCase("y"));
+                    InputKeyboard.readYesNo("Is the first X mutated? (y/n): "));
 
             ChromosomeType secondType = (sex == Sex.Male) ? ChromosomeType.Y : ChromosomeType.X;
             Chromosome cr2 = new Chromosome(secondType,
-                    InputKeyboard.readText("Is the second chromosome mutated? (y/n): ").equalsIgnoreCase("y"));
+                    InputKeyboard.readYesNo("Is the second chromosome mutated? (y/n): "));
 
             Mouse mouse = new Mouse(id, birthDate, weight, sex, temperature, observations, cr1, cr2);
             population.addMouse(mouse);
