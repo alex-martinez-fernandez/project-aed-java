@@ -120,5 +120,15 @@ public class InputKeyboard {
         return new Mouse(id, birthDate, weight, sex, temperature, observations, cr1, cr2);
     }
 
-
+    /**
+     * Asks for the data of a new population (without mice) and creates it.
+     *
+     * @throws IllegalArgumentException if a value is not valid for Population
+     */
+    public static Population getPopulationFromKeyboard() {
+        String name = readText("Name: ");
+        String responsible = readText("Person in charge: ");
+        int days = readInt("Days in the lab (" + Population.MIN_DAYS + "-" + Population.MAX_DAYS + "): ");
+        return new Population(name, responsible, days);
+    }
 }

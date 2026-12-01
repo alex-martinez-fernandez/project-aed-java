@@ -35,12 +35,10 @@ public class Main {
     }
 
 
+
     private static void createPopulation() {
-        String name = InputKeyboard.readText("Name: ");
-        String responsible = InputKeyboard.readText("Person in charge: ");
-        int days = InputKeyboard.readInt("Days in the lab: ");
         try {
-            population = new Population(name, responsible, days);
+            population = InputKeyboard.getPopulationFromKeyboard();
             OutputKeyboard.showMessage("Population created.");
         } catch (IllegalArgumentException e) {
             OutputKeyboard.showMessage("Error: " + e.getMessage());
