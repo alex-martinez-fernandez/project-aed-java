@@ -2,6 +2,8 @@ package LabMouses;
 
 import FileManager.*;
 
+import java.io.File;
+import java.io.IOException;
 import java.time.LocalDate;
 
 
@@ -9,11 +11,17 @@ public class Main {
 
     private static Population population = null;
 
+    private static File currentFile = null; // fichero asociado a poblacion activa ( donde se guardo o abrio por ultima vez)
+
 
     public static void main(String[] args) {
         int option;
         do {
-            OutputKeyboard.showMainMenu(population);
+            if (currentFile == null) {
+                OutputKeyboard.showMainMenu(population, null);
+            } else {
+                OutputKeyboard.showMainMenu(population, currentFile.getName());
+            }
             option = InputKeyboard.readInt("Choose an option: ");
             switch (option) {
                 case 0 -> OutputKeyboard.showMessage("Goodbye!");
@@ -39,6 +47,7 @@ public class Main {
     private static void createPopulation() {
         try {
             population = InputKeyboard.getPopulationFromKeyboard();
+            currentFile = null;         // a new population is not saved in any file yet
             OutputKeyboard.showMessage("Population created.");
         } catch (IllegalArgumentException e) {
             OutputKeyboard.showMessage("Error: " + e.getMessage());
@@ -184,8 +193,51 @@ public class Main {
         OutputKeyboard.showMessage("Pending implementation.");
     }
 
+    /**
+     * Asks for a file and saves the active population in it. If the file
+     * already exists, it asks before overwriting it. From then on, "Save"
+     * uses this new file.
+     */
     private static void saveAs() {
-        OutputKeyboard.showMessage("Pending implementation.");
+        if (!checkPopulation(false)) return;
+        String path = InputKeyboard.readText("Save as (file name, e.g. population.csv): ").trim();
+        if (path.isEmpty()) {
+            OutputKeyboard.showMessage("No file given. Nothing saved.");
+            return;
+        }
+        File file = new File(path); // Crea el objeto File con esa ruta pero no hay nada en el disco aun.
+        if (file.isDirectory()) {
+            OutputKeyboard.showMessage(file.getAbsolutePath() + " is a folder, not a file.");
+            return;
+        }
+        if (file.exists() && !file.equals(currentFile)
+                && !InputKeyboard.readYesNo("The file already exists. Overwrite it? (y/n): ")) {
+            OutputKeyboard.showMessage("Nothing saved.");
+            return;
+        }
+        if (writeTo(file)) {
+            currentFile = file;
+        }
+    }
+
+    /**
+     * Writes the active population in the file and tells the user the result.
+     * Shared by save() and saveAs(), which only differ in how they choose the file.
+     *
+     * @return {@code true} if the population was saved
+     */
+    private static boolean writeTo(File file) {
+        try {
+            OutputFile.savePopulationInFile(population, file);
+            OutputKeyboard.showMessage("Population saved in " + file.getAbsolutePath());
+            return true;
+        } catch (IOException e) {
+            // e.g. the folder doesn't exist or there are no permissions
+            OutputKeyboard.showMessage("The population could not be saved: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
+            OutputKeyboard.showMessage("The population could not be saved. " + e.getMessage());
+        }
+        return false;
     }
 
     /**

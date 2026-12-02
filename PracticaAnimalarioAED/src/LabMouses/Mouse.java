@@ -65,7 +65,7 @@ public class Mouse {
      *
      * @return {@code true} if the mouse is sterile, {@code false} otherwise
      */
-    boolean isSterile(){
+    public boolean isSterile(){
         if( sex == Sex.Male){
             return cr1.isMutated();
         }
@@ -79,7 +79,7 @@ public class Mouse {
      *
      * @return {@code true} if the mouse is polygamous, {@code false} otherwise
      */
-    boolean isPolygamous(){
+    public boolean isPolygamous(){
         return sex == Sex.Male && cr2.isMutated();
     }
 

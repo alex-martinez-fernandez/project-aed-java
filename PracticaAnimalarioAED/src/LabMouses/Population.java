@@ -99,21 +99,6 @@ public class Population {
         return mice[pos];
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public String getResponsible() {
-        return responsible;
-    }
-
-    public int getDaysInLab() {
-        return daysInLab;
-    }
-
-
-
-
     /**
      * Changes the reference code of a mouse of the population, checking that
      * the new code is not used by another mouse. Changing it to the same code
@@ -207,4 +192,5 @@ public class Population {
                     "The days in the lab should be between " + MIN_DAYS + " and " + MAX_DAYS);
         }
     }
+
 }

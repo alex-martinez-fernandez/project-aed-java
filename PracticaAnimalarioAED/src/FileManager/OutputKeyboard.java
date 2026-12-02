@@ -8,19 +8,25 @@ import LabMouses.*;
  */
 public class OutputKeyboard {
 
-
     /**
      * Shows the main menu and the state of the program.
      *
      * @param population active population, or null if there is none
+     * @param fileName   name of the file of the population, or null if it has never been saved
      */
-    public static void showMainMenu(Population population) {
+    public static void showMainMenu(Population population, String fileName) {
         System.out.println();
         System.out.println("LAB MOUSES MENU");
         if (population == null) {
             System.out.println("No active population");
         } else {
-            System.out.println("Active population: " + population.getIds().length + " mice");
+            System.out.print("Active population: " + population.getName()
+                    + ", " + population.getIds().length + " mice");
+            if (fileName == null) {
+                System.out.println(" (not saved yet)");
+            } else {
+                System.out.println(" (file: " + fileName + ")");
+            }
         }
         System.out.println("0. Exit");
         System.out.println("1. Open population");
