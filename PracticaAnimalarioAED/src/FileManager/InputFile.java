@@ -7,10 +7,14 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 
 public class InputFile {
+
     public static Population getPopulationFromFile(File file) throws IOException {
+        // asi no nos tenemos que preocupar de cerrarla.
         try (BufferedReader br = new BufferedReader(new FileReader(file, StandardCharsets.UTF_8))) {
 
             String line = br.readLine();
@@ -81,5 +85,52 @@ public class InputFile {
         int days = Integer.parseInt(f[3].trim());
         return new Population(name, responsible, days);
     }
+    // El contructor raton valida los datos
+    private static Mouse mouseFromCSV(String[] f) {
+        String id = f[4];
 
+        LocalDate birthDate;
+        try {
+            birthDate = LocalDate.parse(f[5].trim());
+        } catch (DateTimeParseException e) {
+            throw new IllegalArgumentException("wrong date " + f[5] + ", expected YYYY-MM-DD");
+        }
+
+        int weight = Integer.parseInt(f[6].trim());
+        float temperature = Float.parseFloat(f[8].trim());
+        String observations = f[9];
+
+        Sex sex;
+        Chromosome cr1 = new Chromosome(ChromosomeType.X, readBoolean(f[10]));
+        Chromosome cr2;
+        if (f[7].equals("MACHO")) {
+            sex = Sex.Male;
+            if (!f[11].isEmpty()) {
+                throw new IllegalArgumentException("a male can't have mutacionX2");
+            }
+            cr2 = new Chromosome(ChromosomeType.Y, readBoolean(f[12]));
+        } else if (f[7].equals("HEMBRA")) {
+            sex = Sex.Female;
+            if (!f[12].isEmpty()) {
+                throw new IllegalArgumentException("a female can't have mutacionY");
+            }
+            cr2 = new Chromosome(ChromosomeType.X, readBoolean(f[11]));
+        } else {
+            throw new IllegalArgumentException("the sex must be MACHO or HEMBRA, not \"" + f[7] + "\"");
+        }
+
+        return new Mouse(id, birthDate, weight, sex, temperature, observations, cr1, cr2);
+    }
+
+    //parseBoolean nunca tiene excepcion 
+
+    private static boolean readBoolean(String text) {
+        if (text.equals("true")) {
+            return true;
+        }
+        if (text.equals("false")) {
+            return false;
+        }
+        throw new IllegalArgumentException("a mutation must be true or false, not " + text + "");
+    }
 }
