@@ -20,6 +20,26 @@ public class InputFile {
             if (!line.equals(OutputFile.HEADER)) {
                 throw new IllegalArgumentException("Line 1: it is not the expected header");
             }
+
+            Population population = null;
+
+            while ((line = br.readLine()) != null) { //lee la linea, la guarda en line y verifica que no sea nula
+                String[] fields = splitCSV(line);       // throws si no hay 13 columnas
+                String type = fields[0];
+                if (type.equals("POBLACION")) {
+                    if (population != null) { // si no es nula no deja pero si es nula la crea
+                        throw new IllegalArgumentException("there can only be one POBLACION row");
+                    }
+                    population = populationFromCSV(fields);
+                } else {
+                    throw new IllegalArgumentException("unknown row type \"" + type + "\"");
+                }
+            }
+
+            if (population == null) {
+                throw new IllegalArgumentException("The file has no POBLACION row");
+            }
+            return population;
         }
     }
 
@@ -53,6 +73,13 @@ public class InputFile {
                     + " columns but found " + numFields);
         }
         return fields;
+    }
+
+    private static Population populationFromCSV(String[] f) {
+        String name = f[1];
+        String responsible = f[2];
+        int days = Integer.parseInt(f[3].trim());
+        return new Population(name, responsible, days);
     }
 
 }
