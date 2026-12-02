@@ -189,8 +189,17 @@ public class Main {
         }
     }
 
+    /**
+     * Saves the active population in the file it was opened from or last saved
+     * to. If it has never been saved, it works as "Save as".
+     */
     private static void save() {
-        OutputKeyboard.showMessage("Pending implementation.");
+        if (!checkPopulation(false)) return;
+        if (currentFile == null) {
+            saveAs();
+            return;
+        }
+        writeTo(currentFile);
     }
 
     /**
