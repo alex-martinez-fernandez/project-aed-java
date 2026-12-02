@@ -37,7 +37,11 @@ public class OutputFile {
             bw.newLine();
             bw.write(populationToCSV(population));
             bw.newLine();
-        } //java llama solo a bw.close();
+            for (Mouse m : population.getMousePopulation()) {
+                bw.write(mouseToCSV(m));
+                bw.newLine();
+            }
+        }
     }
 
     /** Population -> POBLACION row. The 9 columns of the mouse are left empty. */

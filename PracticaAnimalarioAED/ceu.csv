@@ -1,0 +1,6 @@
+tipo;nombrePoblacion;responsable;dias;codigo;fechaNacimiento;peso;sexo;temperatura;observaciones;mutacionX1;mutacionX2;mutacionY
+POBLACION;CEU SAN PABLO FUTSAL;Ruben Herranz;200;;;;;;;;;
+RATON;;;;ALEX;2006-11-16;70;MACHO;30.0;ala;true;;false
+RATON;;;;LOUIS;2006-12-27;70;MACHO;35.0;Really bad player;true;;false
+RATON;;;;CHRIS;2004-08-07;90;MACHO;45.0;gk;false;;false
+RATON;;;;LUCAS;2006-09-16;85;MACHO;40.0;cierre;false;;true
