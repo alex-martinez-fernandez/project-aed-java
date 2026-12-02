@@ -4,6 +4,7 @@ import FileManager.*;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.FileNotFoundException;
 import java.time.LocalDate;
 
 
@@ -40,7 +41,26 @@ public class Main {
     }
 
     private static void openPopulation() {
-        OutputKeyboard.showMessage("Pending implementation.");
+        String path = InputKeyboard.readText("File to open: ").trim();
+        if (path.isEmpty()) {
+            OutputKeyboard.showMessage("No file given.");
+            return;
+        }
+        File file = new File(path);
+        try {
+            Population loaded = InputFile.getPopulationFromFile(file);
+            //Estas dos lineas solo se ejecutan si getPopulationFromFile ha terminado sin errores.
+            population = loaded;
+            currentFile = file;
+            OutputKeyboard.showMessage("Population " + population.getName() + " loaded: "
+                    + population.getIds().length + " mice.");
+        } catch (FileNotFoundException e) {     // priero la excepcion hija y despues la del padre
+            OutputKeyboard.showMessage("The file " + file.getAbsolutePath() + " doesn't exist or can't be opened.");
+        } catch (IOException e) {
+            OutputKeyboard.showMessage("Error reading the file: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
+            OutputKeyboard.showMessage("The file has a wrong format. " + e.getMessage());
+        }
     }
 
 
