@@ -43,5 +43,24 @@ public class OutputFile {
                 + p.getDaysInLab() + ";;;;;;;;;";
     }
 
-
+    /** Mouse -> RATON row. The 3 columns of the population are left empty. */
+    private static String mouseToCSV(Mouse m) {
+        String sex;
+        String x1 = String.valueOf(m.getCr1().isMutated());  // the first X
+        String x2;
+        String y;
+        if (m.getSex() == Sex.Male) {
+            sex = "MACHO";
+            x2 = "";                                          // a male has no second X
+            y = String.valueOf(m.getCr2().isMutated());
+        } else {
+            sex = "HEMBRA";
+            x2 = String.valueOf(m.getCr2().isMutated());
+            y = "";                                           // a female has no Y
+        }
+        // the temperature is concatenated (not printf): it is always written with a dot
+        return "RATON;;;;" + m.getMouseId() + SEP + m.getBirthDate() + SEP + m.getWeight() + SEP
+                + sex + SEP + m.getTemperature() + SEP + m.getObservations() + SEP
+                + x1 + SEP + x2 + SEP + y;
+    }
 }
