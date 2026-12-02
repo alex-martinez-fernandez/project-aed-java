@@ -11,11 +11,14 @@ public class OutputFile {
 
     /** Character that separates the fields. InputFile uses the same one. */
     public static final char DELIMITER = ';';
+
     /** Number of columns of every row. */
     static final int NUM_COLUMNS = 13;
+
     /** First line of every file: the names of the 13 columns. */
     public static final String HEADER = "tipo;nombrePoblacion;responsable;dias;codigo;fechaNacimiento;"
             + "peso;sexo;temperatura;observaciones;mutacionX1;mutacionX2;mutacionY";
+
     /** The same delimiter as a String, to join texts with + */
     // we have ultiple options : Github comment to explain our decision
     static final String SEP = String.valueOf(DELIMITER);
@@ -58,7 +61,6 @@ public class OutputFile {
             x2 = String.valueOf(m.getCr2().isMutated());
             y = "";                                           // a female has no Y
         }
-        // the temperature is concatenated (not printf): it is always written with a dot
         return "RATON;;;;" + m.getMouseId() + SEP + m.getBirthDate() + SEP + m.getWeight() + SEP
                 + sex + SEP + m.getTemperature() + SEP + m.getObservations() + SEP
                 + x1 + SEP + x2 + SEP + y;
