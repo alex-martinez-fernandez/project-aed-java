@@ -41,10 +41,9 @@ public class Population {
         this.responsible = responsible.trim();
         this.daysInLab = daysInLab;
     }
-
-    /**
-     * Adds a mouse at the first free position of the population and prints
-     * a confirmation message.
+     /**
+     * Adds a mouse at the first free position of the population.
+     *
      *
      * @param mouse mouse to add; must not be {@code null}
      * @throws IllegalArgumentException       if the mouse is {@code null} or there is
@@ -64,7 +63,6 @@ public class Population {
         }
         mice[numMouses] = mouse;
         numMouses++;
-        System.out.println( mouse + " mouse has been added to the lab.");
     }
 
     /**

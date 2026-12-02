@@ -61,7 +61,9 @@ public class Main {
     private static void addMouse() {
         if (!checkPopulation(false)) return;
         try {
-            population.addMouse(InputKeyboard.getMouseFromKeyboard());
+            Mouse mouse = InputKeyboard.getMouseFromKeyboard();
+            population.addMouse(mouse);
+            OutputKeyboard.showMessage("Mouse " + mouse.getMouseId() + " added.");
         } catch (IllegalArgumentException | ArrayIndexOutOfBoundsException e) {
             OutputKeyboard.showMessage("Mouse not added: " + e.getMessage());
         }
