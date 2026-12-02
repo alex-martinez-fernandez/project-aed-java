@@ -35,11 +35,15 @@ public class InputFile {
                         throw new IllegalArgumentException("there can only be one POBLACION row");
                     }
                     population = populationFromCSV(fields);
+                } else if (type.equals("RATON")) {
+                    if (population == null) {
+                        throw new IllegalArgumentException("the POBLACION row must be before the mice");
+                    }
+                    population.addMouse(mouseFromCSV(fields));
                 } else {
                     throw new IllegalArgumentException("unknown row type \"" + type + "\"");
                 }
             }
-
             if (population == null) {
                 throw new IllegalArgumentException("The file has no POBLACION row");
             }
@@ -48,7 +52,7 @@ public class InputFile {
     }
 
     private static String[] splitCSV(String line) { //si utilizasemos line.split eliminaria los campos vacios
-        //fields se usa como array the guarda todos los campos
+        //fields se usa como array que guarda todos los campos
         String[] fields = new String[OutputFile.NUM_COLUMNS];
         int numFields = 0; // cuantos campos llevamos
         String field = ""; // campo que construimos letra a letra
@@ -66,7 +70,6 @@ public class InputFile {
                 field = field + c;
             }
         }
-        //
         if (numFields < fields.length) {
             fields[numFields] = field;
         }
@@ -85,7 +88,7 @@ public class InputFile {
         int days = Integer.parseInt(f[3].trim());
         return new Population(name, responsible, days);
     }
-    // El contructor raton valida los datos
+
     private static Mouse mouseFromCSV(String[] f) {
         String id = f[4];
 
@@ -120,9 +123,10 @@ public class InputFile {
         }
 
         return new Mouse(id, birthDate, weight, sex, temperature, observations, cr1, cr2);
+        // El contructor raton valida los datos
     }
 
-    //parseBoolean nunca tiene excepcion 
+    //parseBoolean nunca tiene excepcion
 
     private static boolean readBoolean(String text) {
         if (text.equals("true")) {
@@ -131,6 +135,6 @@ public class InputFile {
         if (text.equals("false")) {
             return false;
         }
-        throw new IllegalArgumentException("a mutation must be true or false, not " + text + "");
+        throw new IllegalArgumentException("a mutation must be true or false, not " + text );
     }
 }
