@@ -72,7 +72,8 @@ public class Main {
         if (!checkPopulation(false)) return;
         OutputKeyboard.showIds(population.getIds());
     }
-    public static void deleteMouse() {
+    //Error te cargas el encapsulamiento con public
+    private static void deleteMouse() {
         if (!checkPopulation(true)) return;
         String id = InputKeyboard.readText("Reference code of the mouse to delete: ").trim();
         try {
@@ -108,8 +109,6 @@ public class Main {
             OutputKeyboard.showModifyMenu(mouse);
             option = InputKeyboard.readInt("Choose an option: ");
 
-            // Each new value is validated before the mouse is changed,
-            // so an invalid value never leaves the mouse in an incoherent state.
             try {
                 switch (option) {
                     case 0 -> OutputKeyboard.showMessage("Back to the main menu.");
@@ -157,8 +156,8 @@ public class Main {
                     }
                     default -> OutputKeyboard.showMessage("Invalid option.");
                 }
-            } catch (Exception e) {
-                // wrong formats (number, date) and the validations of Mouse/Population
+            } catch (IllegalArgumentException e) {
+                //Capturar Exception es mala practica ya que en las validaciones anidadas se pregunta por otras mas especificas
                 OutputKeyboard.showMessage("Change rejected: " + e.getMessage());
             }
         } while (option != 0);
