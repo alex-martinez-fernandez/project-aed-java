@@ -45,12 +45,7 @@ public class Main {
                 case 9 -> saveAs();
                 default -> OutputKeyboard.showMessage("Invalid option.");
             }
-            if (option >= 1 && option <= 6) {
-                modified = true;
-            }
-        } catch(IllegalArgumentException e){
-            OutputKeyboard.showMessage(e.printStackTrace);
-        }
+        } while (option != 0);
     }
     private static void openPopulation() {
         if (!confirmDiscardChanges()) return;
@@ -193,6 +188,9 @@ public class Main {
                         OutputKeyboard.showMessage("Sex and chromosomes changed.");
                     }
                     default -> OutputKeyboard.showMessage("Invalid option.");
+                }
+                if (option >= 1 && option <= 6) {
+                    modified = true;        
                 }
             } catch (IllegalArgumentException e) {
                 //Capturar Exception es mala practica ya que en las validaciones anidadas se pregunta por otras mas especificas
