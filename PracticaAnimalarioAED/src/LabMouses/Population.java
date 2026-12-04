@@ -20,8 +20,9 @@ public class Population {
      * at most {@link #MAX_MOUSES}, and {@code numMouses} always matching the
      * mice stored.
      */
-    private Mouse[] mice= new Mouse[MAX_MOUSES];
-    private int numMouses=0; //not static: each population counts its own mouse
+
+    private Mouse[] mice = new Mouse[MAX_MOUSES];
+    private int numMouses = 0; //not static: each population counts its own mouse
 
 
     /**
@@ -41,9 +42,9 @@ public class Population {
         this.responsible = responsible.trim();
         this.daysInLab = daysInLab;
     }
-     /**
+
+    /**
      * Adds a mouse at the first free position of the population.
-     *
      *
      * @param mouse mouse to add; must not be {@code null}
      * @throws IllegalArgumentException       if the mouse is {@code null} or there is
@@ -51,14 +52,15 @@ public class Population {
      * @throws ArrayIndexOutOfBoundsException if the population already holds
      *                                        {@link #MAX_MOUSES} mice
      */
-    public void addMouse(Mouse mouse){
-        if(mouse==null){
+    public void addMouse(Mouse mouse) {
+        if (mouse == null) {
             throw new IllegalArgumentException("The mouse can't be null");
         }
-        if (numMouses== MAX_MOUSES) {
+        if (numMouses == MAX_MOUSES) {
             throw new ArrayIndexOutOfBoundsException("The maximum number of mouse in the lab is " + MAX_MOUSES +
                     "you've surpassed the limit");
-        }if (findMouse(mouse.getMouseId()) != -1){
+        }
+        if (findMouse(mouse.getMouseId()) != -1) {
             throw new IllegalArgumentException("The mouse with this id is already present in the lab");
         }
         mice[numMouses] = mouse;
@@ -72,13 +74,13 @@ public class Population {
      * @param mouseId reference code of the mouse to remove
      * @throws IllegalArgumentException if there is no mouse with that reference code
      */
-    public void deleteMouse(String mouseId){
+    public void deleteMouse(String mouseId) {
         int pos = findMouse(mouseId);
-        if (pos == -1){
+        if (pos == -1) {
             throw new IllegalArgumentException("There is no mouses with this id in the lab");
         }
-        mice[pos] = mice[numMouses-1];
-        mice[numMouses-1] = null;
+        mice[pos] = mice[numMouses - 1];
+        mice[numMouses - 1] = null;
         numMouses--;
     }
 
@@ -89,9 +91,9 @@ public class Population {
      * @return the mouse with that reference code
      * @throws IllegalArgumentException if there is no mouse with that reference code
      */
-    Mouse getMouse( String mouseId){
+    Mouse getMouse(String mouseId) {
         int pos = findMouse(mouseId);
-        if (pos == -1){
+        if (pos == -1) {
             throw new IllegalArgumentException("There is no mouses with this id in the lab");
         }
         return mice[pos];
@@ -108,7 +110,7 @@ public class Population {
      *                                  if another mouse already uses {@code newId},
      *                                  or if {@code newId} is {@code null} or blank
      */
-    public void changeMouseId(String oldId, String newId){
+    public void changeMouseId(String oldId, String newId) {
         Mouse mouse = getMouse(oldId);
         if (newId != null && findMouse(newId) != -1 && !newId.trim().equals(mouse.getMouseId())) {
             throw new IllegalArgumentException("There is already a mouse with the id " + newId);
@@ -119,19 +121,19 @@ public class Population {
 
     /*
      * Only getters (no setters) for the data of the population: OutputFile needs
-    * to read them to save the population, but nobody outside the class can
-    * change them, so the validations of the constructor always hold.
+     * to read them to save the population, but nobody outside the class can
+     * change them, so the validations of the constructor always hold.
      */
     public String getName() {
-    return name;
+        return name;
     }
 
     public String getResponsible() {
-    return responsible;
+        return responsible;
     }
 
     public int getDaysInLab() {
-    return daysInLab;
+        return daysInLab;
     }
 
     /**
@@ -139,11 +141,11 @@ public class Population {
      * not received as a parameter because it is already an attribute of the class.
      *
      * @return a new array with the reference codes; its length is the number
-     *         of mice (empty if there are none)
+     * of mice (empty if there are none)
      */
-    public String[] getIds(){
+    public String[] getIds() {
         String[] ids = new String[numMouses];
-        for (int i=0; i<numMouses; i++){
+        for (int i = 0; i < numMouses; i++) {
             ids[i] = mice[i].getMouseId();
         }
         return ids;
@@ -156,22 +158,22 @@ public class Population {
      * outside the class.
      *
      * @return a new array with the mice; its length is the number of mice
-     *         (empty if there are none)
+     * (empty if there are none)
      */
-    public Mouse[] getMousePopulation(){
+    public Mouse[] getMousePopulation() {
         Mouse[] population = new Mouse[numMouses];
-        for (int i=0; i<numMouses; i++){
+        for (int i = 0; i < numMouses; i++) {
             population[i] = mice[i];
         }
         return population;
     }
 
-    private int findMouse(String mouseId){
-        if (mouseId == null){
+    private int findMouse(String mouseId) {
+        if (mouseId == null) {
             return -1;
         }
-        for (int i=0; i<numMouses; i++){
-            if(mice[i].getMouseId().equals(mouseId)){
+        for (int i = 0; i < numMouses; i++) {
+            if (mice[i].getMouseId().equals(mouseId)) {
                 return i;
             }
         }

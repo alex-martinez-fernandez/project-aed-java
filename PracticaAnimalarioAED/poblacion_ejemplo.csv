@@ -1,5 +1,5 @@
 tipo;nombrePoblacion;responsable;dias;codigo;fechaNacimiento;peso;sexo;temperatura;observaciones;mutacionX1;mutacionX2;mutacionY
-POBLACION;Plantilla Atleti;Diego Simeone;30;;;;;;;;;
+POBLACION;Plantilla Atleti;Diego Simeone;45;;;;;;;;;
 RATON;;;;JAN-OBLAK;1993-01-07;87;MACHO;36.8;sano;false;;true
 RATON;;;;ANTOINE-GRIEZMANN;1991-03-21;73;MACHO;37.0;ok;true;;false
 RATON;;;;KOKE-RESURRECCION;1992-01-08;77;MACHO;36.9;capitan;false;;true
@@ -9,3 +9,7 @@ RATON;;;;JOSE-MARIA-GIMENEZ;1995-01-20;80;MACHO;36.7;recuperado;false;;false
 RATON;;;;PABLO-BARRIOS;2003-06-15;75;MACHO;37.0;sano;false;;true
 RATON;;;;ALEXANDER-SORLOTH;1995-12-05;90;MACHO;37.3;ok;true;;false
 RATON;;;;LAMINE-YAMAL;2007-06-10;65;MACHO;45.0;new signing;true;;true
+RATON;;;;HEMBRA-01;2025-03-02;28;HEMBRA;37.1;sana;false;false;
+RATON;;;;HEMBRA-02;2025-03-02;27;HEMBRA;36.9;;true;false;
+RATON;;;;HEMBRA-03;2025-04-10;29;HEMBRA;37.0;revisar peso;false;true;
+RATON;;;;HEMBRA-04;2025-05-21;26;HEMBRA;37.4;esteril;true;true;
