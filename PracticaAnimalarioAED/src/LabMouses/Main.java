@@ -14,6 +14,8 @@ public class Main {
 
     private static File currentFile = null; // fichero asociado a poblacion activa ( donde se guardo o abrio por ultima vez)
 
+    private static boolean modified = false;
+
 
     public static void main(String[] args) {
         int option;
@@ -25,7 +27,13 @@ public class Main {
             }
             option = InputKeyboard.readInt("Choose an option: ");
             switch (option) {
-                case 0 -> OutputKeyboard.showMessage("Goodbye!");
+                case 0 -> {
+                    if (!confirmDiscardChanges()) {
+                        option = -1;
+                    } else {
+                        OutputKeyboard.showMessage("Goodbye!");
+                    }
+                }
                 case 1 -> openPopulation();
                 case 2 -> createPopulation();
                 case 3 -> addMouse();
@@ -37,10 +45,15 @@ public class Main {
                 case 9 -> saveAs();
                 default -> OutputKeyboard.showMessage("Invalid option.");
             }
-        } while (option != 0);
+            if (option >= 1 && option <= 6) {
+                modified = true;
+            }
+        } catch(IllegalArgumentException e){
+            OutputKeyboard.showMessage(e.printStackTrace);
+        }
     }
-
     private static void openPopulation() {
+        if (!confirmDiscardChanges()) return;
         String path = InputKeyboard.readText("File to open: ").trim();
         if (path.isEmpty()) {
             OutputKeyboard.showMessage("No file given.");
@@ -52,6 +65,7 @@ public class Main {
             //Estas dos lineas solo se ejecutan si getPopulationFromFile ha terminado sin errores.
             population = loaded;
             currentFile = file;
+            modified = false;
             OutputKeyboard.showMessage("Population " + population.getName() + " loaded: "
                     + population.getIds().length + " mice.");
         } catch (FileNotFoundException e) {     // priero la excepcion hija y despues la del padre
@@ -65,9 +79,11 @@ public class Main {
 
 
     private static void createPopulation() {
+        if (!confirmDiscardChanges()) return;
         try {
             population = InputKeyboard.getPopulationFromKeyboard();
             currentFile = null;         // a new population is not saved in any file yet
+            modified = true;
             OutputKeyboard.showMessage("Population created.");
         } catch (IllegalArgumentException e) {
             OutputKeyboard.showMessage("Error: " + e.getMessage());
@@ -83,6 +99,7 @@ public class Main {
         try {
             Mouse mouse = InputKeyboard.getMouseFromKeyboard();
             population.addMouse(mouse);
+            modified = true;
             OutputKeyboard.showMessage("Mouse " + mouse.getMouseId() + " added.");
         } catch (IllegalArgumentException | ArrayIndexOutOfBoundsException e) {
             OutputKeyboard.showMessage("Mouse not added: " + e.getMessage());
@@ -98,6 +115,7 @@ public class Main {
         String id = InputKeyboard.readText("Reference code of the mouse to delete: ").trim();
         try {
             population.deleteMouse(id);
+            modified = true;
             OutputKeyboard.showMessage("Mouse " + id + " deleted.");
         } catch (IllegalArgumentException e) {
             // deleteMouse throws it when the id doesn't exist: nothing is changed
@@ -260,6 +278,7 @@ public class Main {
         try {
             OutputFile.savePopulationInFile(population, file);
             OutputKeyboard.showMessage("Population saved in " + file.getAbsolutePath());
+            modified = false;
             return true;
         } catch (IOException e) {
             // e.g. the folder doesn't exist or there are no permissions
@@ -268,6 +287,18 @@ public class Main {
             OutputKeyboard.showMessage("The population could not be saved. " + e.getMessage());
         }
         return false;
+    }
+    /**
+     * If the active population has unsaved changes, warns the user and asks
+     * if they want to continue anyway (and lose the changes).
+     *
+     * @return {@code true} if there are no unsaved changes or the user accepts losing them
+     */
+    private static boolean confirmDiscardChanges() {
+        if (population == null || !modified) {
+            return true;
+        }
+        return InputKeyboard.readYesNo("The population has unsaved changes. Continue and lose them? (y/n): ");
     }
 
     /**
