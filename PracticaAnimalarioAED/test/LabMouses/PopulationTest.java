@@ -13,7 +13,7 @@ public class PopulationTest {
 
     @BeforeEach
     void setUp() {
-        population = new Population("Pop A", "Dr. Smith", 30);
+        population = new Population("Pop A", "Dr. Smith", 45);
     }
 
     private static Mouse mouse(String id) {
@@ -26,35 +26,38 @@ public class PopulationTest {
     @Test
     @DisplayName("Una poblacion con datos validos se crea sin errores")
     void validPopulation() {
-        assertDoesNotThrow(() -> new Population("Pop", "Ana", 100));
+        assertDoesNotThrow(() -> new Population("Pop", "Ana", 90));
     }
 
     @Test
-    @DisplayName("Los dias límite 1 y 269 son validos")
+    @DisplayName("Los dias límite 45 y 630 son validos")
     void daysLimitsAreValid() {
         assertDoesNotThrow(() -> new Population("Pop", "Ana", Population.MIN_DAYS));
         assertDoesNotThrow(() -> new Population("Pop", "Ana", Population.MAX_DAYS));
     }
 
     @Test
-    @DisplayName("Dias fuera de rango (0 y 270) lanzan excepción")
+    @DisplayName("Dias fuera de rango o que no son multiplo de 45 lanzan excepción")
     void daysOutOfRangeThrow() {
         assertThrows(IllegalArgumentException.class, () -> new Population("Pop", "Ana", 0));
-        assertThrows(IllegalArgumentException.class, () -> new Population("Pop", "Ana", 270));
+        assertThrows(IllegalArgumentException.class, () -> new Population("Pop", "Ana", 675));
+        assertThrows(IllegalArgumentException.class, () -> new Population("Pop", "Ana", 30));
+        assertThrows(IllegalArgumentException.class, () -> new Population("Pop", "Ana", 100));
+        assertThrows(IllegalArgumentException.class, () -> new Population("Pop", "Ana", -45));
     }
 
     @Test
     @DisplayName("Nombre null o en blanco lanza excepcion")
     void invalidNameThrows() {
-        assertThrows(IllegalArgumentException.class, () -> new Population(null, "Ana", 10));
-        assertThrows(IllegalArgumentException.class, () -> new Population("  ", "Ana", 10));
+        assertThrows(IllegalArgumentException.class, () -> new Population(null, "Ana", 45));
+        assertThrows(IllegalArgumentException.class, () -> new Population("  ", "Ana", 45));
     }
 
     @Test
     @DisplayName("Responsable null o en blanco lanza excepcion")
     void invalidResponsibleThrows() {
-        assertThrows(IllegalArgumentException.class, () -> new Population("Pop", null, 10));
-        assertThrows(IllegalArgumentException.class, () -> new Population("Pop", "", 10));
+        assertThrows(IllegalArgumentException.class, () -> new Population("Pop", null, 45));
+        assertThrows(IllegalArgumentException.class, () -> new Population("Pop", "", 45));
     }
 
     //AddMouse y getMouse
@@ -217,7 +220,5 @@ public class PopulationTest {
         assertSame(m1, result[0]);
         assertSame(m2, result[1]);
     }
-
-
 
 }

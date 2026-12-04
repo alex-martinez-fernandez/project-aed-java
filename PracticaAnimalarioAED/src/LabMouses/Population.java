@@ -7,8 +7,10 @@ package LabMouses;
  */
 public class Population {
 
-    public static final int MIN_DAYS = 1;
-    public static final int MAX_DAYS = 269;
+
+    public static final int CYCLE_DAYS = 45;
+    public static final int MIN_DAYS = CYCLE_DAYS;        // 1 cycle
+    public static final int MAX_DAYS = 14 * CYCLE_DAYS;   // 14 cycles = 630 days
     public static final int MAX_MOUSES = 10000;
 
     private String name;
@@ -185,11 +187,14 @@ public class Population {
             throw new IllegalArgumentException(field + " cannot  be empty");
         }
     }
+    public static boolean isValidDays(int days) {
+        return days >= MIN_DAYS && days <= MAX_DAYS && days % CYCLE_DAYS == 0;
+    }
 
     private static void validateDays(int days) {
-        if (days < MIN_DAYS || days > MAX_DAYS) {
-            throw new IllegalArgumentException(
-                    "The days in the lab should be between " + MIN_DAYS + " and " + MAX_DAYS);
+        if (!isValidDays(days)) {
+            throw new IllegalArgumentException("The days in the lab should be a multiple of "
+                    + CYCLE_DAYS + " between " + MIN_DAYS + " and " + MAX_DAYS);
         }
     }
 

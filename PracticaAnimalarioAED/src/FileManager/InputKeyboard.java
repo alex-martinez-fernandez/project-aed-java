@@ -128,7 +128,8 @@ public class InputKeyboard {
     public static Population getPopulationFromKeyboard() {
         String name = readText("Name: ");
         String responsible = readText("Person in charge: ");
-        int days = readInt("Days in the lab (" + Population.MIN_DAYS + "-" + Population.MAX_DAYS + "): ");
+        int days = readInt("Days in the lab (multiple of " + Population.CYCLE_DAYS + ", "
+                + Population.MIN_DAYS + "-" + Population.MAX_DAYS + "): ");
         return new Population(name, responsible, days);
     }
 }

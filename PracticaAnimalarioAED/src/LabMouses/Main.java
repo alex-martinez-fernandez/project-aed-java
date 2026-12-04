@@ -190,7 +190,7 @@ public class Main {
                     default -> OutputKeyboard.showMessage("Invalid option.");
                 }
                 if (option >= 1 && option <= 6) {
-                    modified = true;        
+                    modified = true;
                 }
             } catch (IllegalArgumentException e) {
                 //Capturar Exception es mala practica ya que en las validaciones anidadas se pregunta por otras mas especificas
