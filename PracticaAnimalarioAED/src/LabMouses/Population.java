@@ -1,6 +1,8 @@
 package LabMouses;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+
 
 
 public class Population {
@@ -125,6 +127,33 @@ public class Population {
 
     public Mouse[] getMousePopulation() {
         return mice.values().toArray(new Mouse[0]);
+    }
+
+    public List<Mouse> getMiceSortedBy(SortCriterion criterion) {
+        Mouse[] v = getMousePopulation();          // lo copiamos en un array para no cambiar el mapa
+        for (int i = 1; i < v.length; i++) {        // Metodo de insercion
+            Mouse x = v[i];
+            int j = i - 1;
+            while (j >= 0 && compare(v[j], x, criterion) > 0) {
+                v[j + 1] = v[j];
+                j--;
+            }
+            v[j + 1] = x;
+        }
+        return List.of(v);
+    }
+
+    private static int compare(Mouse a, Mouse b, SortCriterion criterion) {
+        int result = 0;
+        if (criterion == SortCriterion.BIRTH_DATE) {
+            result = a.getBirthDate().compareTo(b.getBirthDate());
+        } else if (criterion == SortCriterion.WEIGHT) {
+            result = Integer.compare(b.getWeight(), a.getWeight());
+        }
+        if (result == 0) {
+            result = a.getMouseId().compareTo(b.getMouseId());
+        }
+        return result;
     }
 
     public int getNumMice() {
