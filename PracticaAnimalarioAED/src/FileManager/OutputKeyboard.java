@@ -38,7 +38,21 @@ public class OutputKeyboard {
         System.out.println("7. Show mouse");
         System.out.println("8. Save");
         System.out.println("9. Save as");
+        System.out.println("10. Modify population data");
     }
+
+
+    public static void showModifyPopulationMenu(Population population) {
+        System.out.println();
+        System.out.println("Modifying population " + population.getName()
+                + " (person in charge: " + population.getResponsible()
+                + ", days: " + population.getDaysInLab() + ")");
+        System.out.println("1. Name");
+        System.out.println("2. Person in charge");
+        System.out.println("3. Days in the lab");
+        System.out.println("0. Back");
+    }
+
 
     /** Shows the submenu to modify a mouse. */
     public static void showModifyMenu(Mouse mouse) {

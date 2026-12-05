@@ -59,6 +59,29 @@ public class PopulationTest {
         assertThrows(IllegalArgumentException.class, () -> new Population("Pop", null, 45));
         assertThrows(IllegalArgumentException.class, () -> new Population("Pop", "", 45));
     }
+    //SETTERS
+
+    @Test
+    @DisplayName("Los setters cambian nombre, responsable y dias validos")
+    void settersChangeValidData() {
+        population.setName("  Nueva  ");
+        population.setResponsible("Luis");
+        population.setDaysInLab(630);
+        assertEquals("Nueva", population.getName());
+        assertEquals("Luis", population.getResponsible());
+        assertEquals(630, population.getDaysInLab());
+    }
+
+    @Test
+    @DisplayName("Los setters con datos invalidos lanzan excepcion y no cambian nada")
+    void settersRejectInvalidData() {
+        assertThrows(IllegalArgumentException.class, () -> population.setName(" "));
+        assertThrows(IllegalArgumentException.class, () -> population.setResponsible(null));
+        assertThrows(IllegalArgumentException.class, () -> population.setDaysInLab(50));
+        assertEquals("Pop A", population.getName());
+        assertEquals("Dr. Smith", population.getResponsible());
+        assertEquals(45, population.getDaysInLab());
+    }
 
     //AddMouse y getMouse
 
@@ -220,5 +243,4 @@ public class PopulationTest {
         assertSame(m1, result[0]);
         assertSame(m2, result[1]);
     }
-
 }

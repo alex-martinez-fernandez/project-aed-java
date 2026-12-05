@@ -43,6 +43,7 @@ public class Main {
                 case 7 -> showMouse();
                 case 8 -> save();
                 case 9 -> saveAs();
+                case 10 -> modifyPopulation();
                 default -> OutputKeyboard.showMessage("Invalid option.");
             }
         } while (option != 0);
@@ -194,6 +195,36 @@ public class Main {
                 }
             } catch (IllegalArgumentException e) {
                 //Capturar Exception es mala practica ya que en las validaciones anidadas se pregunta por otras mas especificas
+                OutputKeyboard.showMessage("Change rejected: " + e.getMessage());
+            }
+        } while (option != 0);
+    }
+
+    /**
+     * Opens a submenu to change the name, the person in charge or the days in
+     * the lab of the active population. A wrong value is rejected by the
+     * setters of Population and nothing is changed.
+     */
+    private static void modifyPopulation() {
+        if (!checkPopulation(false)) return;
+        int option;
+        do {
+            OutputKeyboard.showModifyPopulationMenu(population);
+            option = InputKeyboard.readInt("Choose an option: ");
+            try {
+                switch (option) {
+                    case 0 -> OutputKeyboard.showMessage("Back to the main menu.");
+                    case 1 -> population.setName(InputKeyboard.readText("New name: "));
+                    case 2 -> population.setResponsible(InputKeyboard.readText("New person in charge: "));
+                    case 3 -> population.setDaysInLab(InputKeyboard.readInt("New days in the lab (multiple of "
+                            + Population.CYCLE_DAYS + ", " + Population.MIN_DAYS + "-" + Population.MAX_DAYS + "): "));
+                    default -> OutputKeyboard.showMessage("Invalid option.");
+                }
+                if (option >= 1 && option <= 3) {
+                    modified = true;
+                    OutputKeyboard.showMessage("Population changed.");
+                }
+            } catch (IllegalArgumentException e) {
                 OutputKeyboard.showMessage("Change rejected: " + e.getMessage());
             }
         } while (option != 0);

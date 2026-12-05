@@ -122,10 +122,25 @@ public class Population {
 
 
     /*
-     * Only getters (no setters) for the data of the population: OutputFile needs
-     * to read them to save the population, but nobody outside the class can
-     * change them, so the validations of the constructor always hold.
+     * The setters use the same validations as the constructor, so the data of
+     * the population is always valid. If a value is wrong, nothing is changed.
      */
+    public void setName(String name) {
+        validateText(name, "The name of the population should be set.");
+        this.name = name.trim();
+    }
+
+    public void setResponsible(String responsible) {
+        validateText(responsible, "The  responsible of the population should be set.");
+        this.responsible = responsible.trim();
+    }
+
+    public void setDaysInLab(int daysInLab) {
+        validateDays(daysInLab);
+        this.daysInLab = daysInLab;
+    }
+
+
     public String getName() {
         return name;
     }
