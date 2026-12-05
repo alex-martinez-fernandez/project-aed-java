@@ -63,7 +63,7 @@ public class Main {
             currentFile = file;
             modified = false;
             OutputKeyboard.showMessage("Population " + population.getName() + " loaded: "
-                    + population.getIds().length + " mice.");
+                    + population.getNumMice() + " mice.");
         } catch (FileNotFoundException e) {     // priero la excepcion hija y despues la del padre
             OutputKeyboard.showMessage("The file " + file.getAbsolutePath() + " doesn't exist or can't be opened.");
         } catch (IOException e) {
@@ -97,7 +97,7 @@ public class Main {
             population.addMouse(mouse);
             modified = true;
             OutputKeyboard.showMessage("Mouse " + mouse.getMouseId() + " added.");
-        } catch (IllegalArgumentException | ArrayIndexOutOfBoundsException e) {
+        } catch (IllegalArgumentException e) {
             OutputKeyboard.showMessage("Mouse not added: " + e.getMessage());
         }
     }
@@ -343,7 +343,7 @@ public class Main {
             OutputKeyboard.showMessage("There is no active population.");
             return false;
         }
-        if (needsMice && population.getIds().length == 0) {
+        if (needsMice && population.getNumMice() == 0) {
             OutputKeyboard.showMessage("The population has no mice.");
             return false;
         }

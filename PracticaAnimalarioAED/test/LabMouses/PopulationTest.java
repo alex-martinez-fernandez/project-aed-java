@@ -109,15 +109,13 @@ public class PopulationTest {
         assertEquals(1, population.getIds().length);
     }
 
-    @Test
-    @DisplayName("Se pueden añadir MAX_MOUSES ratones, pero no uno mas")
-    void cannotExceedMaxMice() {
-        for (int i = 0; i < Population.MAX_MOUSES ; i++) {
+    @DisplayName("Se pueden añadir muchos ratones y se encuentran todos")
+    void manyMiceCanBeAdded() {
+        for (int i = 0; i < 20000; i++) {
             population.addMouse(mouse("M" + i));
         }
-
-        assertThrows(ArrayIndexOutOfBoundsException.class,
-                () -> population.addMouse(mouse("extra")));
+        assertEquals(20000, population.getNumMice());
+        assertEquals("M12345", population.getMouse("M12345").getMouseId());
     }
 
     @Test

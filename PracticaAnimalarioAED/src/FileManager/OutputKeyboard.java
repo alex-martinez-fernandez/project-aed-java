@@ -21,7 +21,7 @@ public class OutputKeyboard {
             System.out.println("No active population");
         } else {
             System.out.print("Active population: " + population.getName()
-                    + ", " + population.getIds().length + " mice");
+                    + ", " + population.getNumMice() + " mice");
             if (fileName == null) {
                 System.out.println(" (not saved yet)");
             } else {
