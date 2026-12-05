@@ -97,6 +97,18 @@ public class InputKeyboard {
         boolean mutated = readYesNo("Is the " + name + " chromosome mutated? (y/n): ");
         return new Chromosome(type, mutated);
     }
+
+    public static DataPopulation getDataPopulationFromKeyboard() {
+        int nr = readInt("NR, initial number of mice (1-" + DataPopulation.MAX_INITIAL_MICE + "): ");
+        int m = readInt("M, % of males (0-100): ");
+        int me = readInt("ME, % of males with the sterility mutation in X (0-100): ");
+        int mp = readInt("MP, % of males with the polygamy mutation in Y (0-100): ");
+        int he = readInt("HE, % for each X of a female to have the sterility mutation (0-100): ");
+        int days = readInt("Days to simulate (multiple of " + Population.CYCLE_DAYS + ", "
+                + Population.MIN_DAYS + "-" + Population.MAX_DAYS + "): ");
+        return new DataPopulation(nr, m, me, mp, he, days);
+    }
+
     /**
      * Asks for the data of a mouse and creates it.
      *

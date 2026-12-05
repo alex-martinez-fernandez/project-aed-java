@@ -15,6 +15,31 @@ public class Mouse {
     public static final double MIN_TEMPERATURE = 30.0;
     public static final double MAX_TEMPERATURE = 45.0;
 
+    public static final String VIRTUAL_PREFIX = "V";
+    private static int virtualCount = 0;
+
+    public Mouse(Sex sex, Chromosome cr1, Chromosome cr2) {
+        validateChromosomes(sex, cr1, cr2);
+        virtualCount++;
+        this.mouseId = VIRTUAL_PREFIX + virtualCount;
+        this.birthDate = null;
+        this.weight = 0;
+        this.sex = sex;
+        this.temperature = 0;
+        this.observations = "";
+        this.cr1 = cr1;
+        this.cr2 = cr2;
+    }
+
+    public Mouse(Sex sex, boolean mutationX1, boolean mutation2) {
+        this(sex, new Chromosome(ChromosomeType.X, mutationX1),
+                new Chromosome(sex == Sex.Male ? ChromosomeType.Y : ChromosomeType.X, mutation2));
+    }
+
+    public boolean isVirtual() {
+        return birthDate == null;
+    }
+
     private String mouseId ; //not final cause the task description says it can change
     private final LocalDate birthDate; //En formato AAAA-MM-DD
     private int weight;// in grams

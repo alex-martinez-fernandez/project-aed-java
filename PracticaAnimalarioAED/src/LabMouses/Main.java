@@ -14,6 +14,8 @@ public class Main {
 
     private static File currentFile = null; // fichero asociado a poblacion activa ( donde se guardo o abrio por ultima vez)
 
+    private static DataPopulation dataPopulation = null;
+
     private static boolean modified = false;
 
 
@@ -44,6 +46,7 @@ public class Main {
                 case 8 -> save();
                 case 9 -> saveAs();
                 case 10 -> modifyPopulation();
+                case 11 -> configureVirtualPopulation();
                 default -> OutputKeyboard.showMessage("Invalid option.");
             }
         } while (option != 0);
@@ -228,6 +231,15 @@ public class Main {
                 OutputKeyboard.showMessage("Change rejected: " + e.getMessage());
             }
         } while (option != 0);
+    }
+
+    private static void configureVirtualPopulation() {
+        try {
+            dataPopulation = InputKeyboard.getDataPopulationFromKeyboard();
+            OutputKeyboard.showMessage("Virtual population configured: " + dataPopulation);
+        } catch (IllegalArgumentException e) {
+            OutputKeyboard.showMessage("Virtual population not changed: " + e.getMessage());
+        }
     }
     /**
      * Replaces a mouse of the active population with a new version of it.

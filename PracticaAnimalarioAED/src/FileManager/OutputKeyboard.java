@@ -39,6 +39,7 @@ public class OutputKeyboard {
         System.out.println("8. Save");
         System.out.println("9. Save as");
         System.out.println("10. Modify population data");
+        System.out.println("11. Configure virtual population");
     }
 
 

@@ -2,6 +2,7 @@ package LabMouses;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 
 
@@ -17,6 +18,26 @@ public class Population {
 
 
     private final Map<String, Mouse> mice = new LinkedHashMap<>();
+
+    Population(DataPopulation data, Random random) {
+        this("Virtual population", "Simulation", data.getDays());
+        for (int i = 0; i < data.getNumMice(); i++) {
+            Mouse mouse;
+            if (happens(data.getMalePercent(), random)) {
+                mouse = new Mouse(Sex.Male, happens(data.getMaleSterilePercent(), random),
+                        happens(data.getMalePolygamyPercent(), random));
+            } else {
+                mouse = new Mouse(Sex.Female, happens(data.getFemaleSterilePercent(), random),
+                        happens(data.getFemaleSterilePercent(), random));
+            }
+            addMouse(mouse);
+        }
+    }
+
+    /** true with a probability of percent/100: nextInt(100) gives a number from 0 to 99. */
+    private static boolean happens(int percent, Random random) {
+        return random.nextInt(100) < percent;
+    }
 
 
     /**
