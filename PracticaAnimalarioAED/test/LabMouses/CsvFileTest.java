@@ -13,7 +13,7 @@ import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class CsvFileTest {
-    
+
     private static File tempFile() throws IOException {
         File file = File.createTempFile("population", ".csv");
         file.deleteOnExit();
