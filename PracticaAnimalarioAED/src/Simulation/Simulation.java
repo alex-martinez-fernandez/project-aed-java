@@ -1,4 +1,5 @@
 package Simulation;
+
 import LabMouses.*;
 
 import java.util.ArrayList;
@@ -6,6 +7,118 @@ import java.util.List;
 import java.util.Random;
 
 public class Simulation {
+
+
+    public static final int MAX_INDIVIDUALS = 20000;
+
+    private final Random random;
+    private final List<CycleStats> cycles = new ArrayList<>();   // cycle 0, 1, 2...
+    private boolean truncated = false;
+
+    public Simulation(Random random) {
+        this.random = random;
+    }
+
+    public void run(Population initial, int numCycles) {
+        cycles.clear();
+        truncated = false;
+        List<Mouse> adults = new ArrayList<>();
+        for (Mouse m : initial.getMousePopulation()) {
+            adults.add(new Mouse(m.getSex(), m.getCr1(), m.getCr2()));   // working copy
+        }
+        List<Mouse> young = new ArrayList<>();
+        cycles.add(new CycleStats(0, adults, young));
+
+        for (int cycle = 1; cycle <= numCycles; cycle++) {
+            List<Mouse> newborns = new ArrayList<>();
+            for (Family family : formFamilies(adults)) {
+                newborns.addAll(family.listTheMouseReproduced(random));
+            }
+            if (adults.size() + young.size() + newborns.size() > MAX_INDIVIDUALS) {
+                truncated = true;          // the litter of this cycle is not added
+                break;
+            }
+            adults.addAll(young);          // born in the previous cycle: adults from the next one
+            young = newborns;
+            cycles.add(new CycleStats(cycle, adults, young));
+        }
+    }
+
+    List<Family> formFamilies(List<Mouse> adults) {
+        List<Mouse> males = new ArrayList<>();
+        List<Mouse> females = new ArrayList<>();
+        List<Mouse> fertileMales = new ArrayList<>();
+        for (Mouse m : adults) {
+            if (m.getSex() == Sex.Male) {
+                males.add(m);
+                if (!m.isSterile()) {
+                    fertileMales.add(m);
+                }
+            } else {
+                females.add(m);
+            }
+        }
+        List<Family> families = new ArrayList<>();
+        for (List<Mouse> group : formGroups(males, females)) {
+            Mouse male = group.get(0);
+            List<Mouse> groupFemales = group.subList(1, group.size());
+            families.add(createFamily(male, groupFemales, fertileMales));
+        }
+        return families;
+    }
+
+    List<List<Mouse>> formGroups(List<Mouse> males, List<Mouse> females) {
+        List<List<Mouse>> groups = new ArrayList<>();
+        while (!males.isEmpty() && !females.isEmpty()) {
+            List<Mouse> group = new ArrayList<>();
+            Mouse male = takeRandom(males);
+            group.add(male);
+            group.add(takeRandom(females));
+            if (male.isPolygamous()) {
+                while (random.nextInt(10) >= 5 && !females.isEmpty()) {
+                    group.add(takeRandom(females));
+                }
+            }
+            groups.add(group);
+        }
+        return groups;
+    }
+
+    static Family createFamily(Mouse male, List<Mouse> females, List<Mouse> fertileMales) {
+        boolean allSterile = true;
+        for (Mouse female : females) {
+            if (!female.isSterile()) {
+                allSterile = false;
+            }
+        }
+        if (allSterile) {
+            return new FemaleSterilFamily(male, females);
+        }
+        if (male.isSterile()) {
+            return new MaleSterilFamily(male, females, fertileMales);
+        }
+        if (females.size() >= 2) {
+            return new PolygamousFamily(male, females);
+        }
+        return new RegularFamily(male, females.get(0));
+    }
+
+    private Mouse takeRandom(List<Mouse> list) {
+        int i = random.nextInt(list.size());
+        Mouse chosen = list.get(i);
+        list.set(i, list.get(list.size() - 1));
+        list.remove(list.size() - 1);
+        return chosen;
+    }
+
+    public List<CycleStats> getCycles() { return cycles; }
+
+    public boolean isTruncated() { return truncated; }
+
+    
+    public int getFinalSize() {
+        return cycles.get(cycles.size() - 1).getTotal();
+    }
 
     public static List<Mouse> litter(Mouse father, Mouse mother, int[] sizes, int[] percents, Random random) {
         List<Mouse> pups = new ArrayList<>(); // lista vacia para las crias

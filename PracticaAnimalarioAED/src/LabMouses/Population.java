@@ -19,7 +19,7 @@ public class Population {
 
     private final Map<String, Mouse> mice = new LinkedHashMap<>();
 
-    Population(DataPopulation data, Random random) {
+    public Population(DataPopulation data, Random random) {
         this("Virtual population", "Simulation", data.getDays());
         for (int i = 0; i < data.getNumMice(); i++) {
             Mouse mouse;

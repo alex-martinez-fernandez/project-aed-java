@@ -1,6 +1,7 @@
-package FileManager;
+package LabMouses;
 
-import LabMouses.*;
+import FileManager.*;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
