@@ -12,7 +12,7 @@ public class Simulation {
     public static final int MAX_INDIVIDUALS = 20000;
 
     private final Random random;
-    private final List<CycleStats> cycles = new ArrayList<>();   // cycle 0, 1, 2...
+    private final List<CycleStats> cycles = new ArrayList<>();
     private boolean truncated = false;
 
     public Simulation(Random random) {
@@ -115,7 +115,7 @@ public class Simulation {
 
     public boolean isTruncated() { return truncated; }
 
-    
+
     public int getFinalSize() {
         return cycles.get(cycles.size() - 1).getTotal();
     }
