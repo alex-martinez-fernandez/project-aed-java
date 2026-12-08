@@ -170,6 +170,19 @@ public class OutputKeyboard {
         return Math.round(value * 10) / 10.0;
     }
 
+
+    public static void showSortedMice(List<Mouse> mice, SortCriterion criterion) {
+        for (Mouse m : mice) {
+            if (criterion == SortCriterion.BIRTH_DATE) {
+                System.out.println(" - " + m.getMouseId() + "  (born " + m.getBirthDate() + ")");
+            } else if (criterion == SortCriterion.WEIGHT) {
+                System.out.println(" - " + m.getMouseId() + "  (" + m.getWeight() + " g)");
+            } else {
+                System.out.println(" - " + m.getMouseId());
+            }
+        }
+    }
+
     /** Shows a message. */
     public static void showMessage(String message) {
         System.out.println(message);

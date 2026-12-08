@@ -108,8 +108,9 @@ public class Main {
         }
     }
     private static void listMice() {
-        if (!checkPopulation(false)) return;
-        OutputKeyboard.showIds(population.getIds());
+        if (!checkPopulation(true)) return;      // true: it needs at least one mouse
+        SortCriterion criterion = InputKeyboard.readSortCriterion();
+        OutputKeyboard.showSortedMice(population.getMiceSortedBy(criterion), criterion);
     }
     //Error te cargas el encapsulamiento con public
     private static void deleteMouse() {

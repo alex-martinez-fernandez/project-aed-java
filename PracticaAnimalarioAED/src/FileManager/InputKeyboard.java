@@ -97,6 +97,22 @@ public class InputKeyboard {
         boolean mutated = readYesNo("Is the " + name + " chromosome mutated? (y/n): ");
         return new Chromosome(type, mutated);
     }
+    
+    public static SortCriterion readSortCriterion() {
+        System.out.println("Sort by: 1. Reference   2. Birth date (oldest first)   3. Weight (heaviest first)");
+        while (true) {
+            int option = readInt("Choose a criterion: ");
+            if (option == 1) {
+                return SortCriterion.REFERENCE;
+            } else if (option == 2) {
+                return SortCriterion.BIRTH_DATE;
+            } else if (option == 3) {
+                return SortCriterion.WEIGHT;
+            } else {
+                System.out.println("Answer 1, 2 or 3.");
+            }
+        }
+    }
 
     public static DataPopulation getDataPopulationFromKeyboard() {
         int nr = readInt("NR, initial number of mice (1-" + DataPopulation.MAX_INITIAL_MICE + "): ");
