@@ -119,6 +119,26 @@ public class CsvFileTest {
     }
 
     @Test
+    @DisplayName("Un CSV de la Entrega 1 con 30 dias se detecta y se carga con dias nuevos")
+    void oldFileWithNewDays() throws IOException {
+        File file = tempFile();
+        write(file, OutputFile.HEADER + "\n"
+                + "POBLACION;Antigua;Ana;30;;;;;;;;;\n"
+                + "RATON;;;;M1;2026-01-01;25;MACHO;37.0;;false;;false\n");
+
+        assertEquals(30, InputFile.readDays(file));
+        assertTrue(InputFile.isOldDays(30));
+        assertFalse(InputFile.isOldDays(45));      // valid now
+        assertFalse(InputFile.isOldDays(700));     // not valid in the Entrega 1 either
+
+        Population loaded = InputFile.getPopulationFromFile(file, 90);
+        assertEquals(90, loaded.getDaysInLab());
+        assertEquals(1, loaded.getNumMice());
+        
+        assertThrows(IllegalArgumentException.class, () -> InputFile.getPopulationFromFile(file));
+    }
+
+    @Test
     @DisplayName("Un fichero que no existe lanza IOException")
     void missingFileThrows() {
         assertThrows(IOException.class,

@@ -97,7 +97,19 @@ public class InputKeyboard {
         boolean mutated = readYesNo("Is the " + name + " chromosome mutated? (y/n): ");
         return new Chromosome(type, mutated);
     }
-    
+
+    public static int readNewDays(int oldDays) {
+        System.out.println("The file has " + oldDays + " days in the lab, which is not valid any more.");
+        while (true) {
+            int days = readInt("New days (multiple of " + Population.CYCLE_DAYS + ", " + Population.MIN_DAYS
+                    + "-" + Population.MAX_DAYS + ") or 0 to cancel the load: ");
+            if (days == 0 || Population.isValidDays(days)) {
+                return days;
+            }
+            System.out.println(days + " is not a valid number of days.");
+        }
+    }
+
     public static SortCriterion readSortCriterion() {
         System.out.println("Sort by: 1. Reference   2. Birth date (oldest first)   3. Weight (heaviest first)");
         while (true) {

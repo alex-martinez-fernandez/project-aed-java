@@ -13,7 +13,34 @@ import java.time.format.DateTimeParseException;
 
 public class InputFile {
 
+    public static final int OLD_MIN_DAYS = 1;
+    public static final int OLD_MAX_DAYS = 269;
+
+    public static boolean isOldDays(int days) {
+        return !Population.isValidDays(days) && days >= OLD_MIN_DAYS && days <= OLD_MAX_DAYS;
+    }
+
+    public static int readDays(File file) throws IOException {
+        try (BufferedReader br = new BufferedReader(new FileReader(file, StandardCharsets.UTF_8))) {
+            String header = br.readLine();
+            String line = br.readLine();
+            if (header == null || !header.equals(OutputFile.HEADER) || line == null) {
+                return 0;
+            }
+            String[] fields = splitCSV(line);
+            if (!fields[0].equals("POBLACION")) {
+                return 0;
+            }
+            return Integer.parseInt(fields[3].trim());
+        }
+    }
+
     public static Population getPopulationFromFile(File file) throws IOException {
+        return getPopulationFromFile(file, 0);
+    }
+
+
+    public static Population getPopulationFromFile(File file, int newDays) throws IOException {
         // asi no nos tenemos que preocupar de cerrarla.
         try (BufferedReader br = new BufferedReader(new FileReader(file, StandardCharsets.UTF_8))) {
 
@@ -34,7 +61,7 @@ public class InputFile {
                     if (population != null) { // si no es nula no deja pero si es nula la crea
                         throw new IllegalArgumentException("there can only be one POBLACION row");
                     }
-                    population = populationFromCSV(fields);
+                    population = populationFromCSV(fields, newDays);
                 } else if (type.equals("RATON")) {
                     if (population == null) {
                         throw new IllegalArgumentException("the POBLACION row must be before the mice");
@@ -82,11 +109,13 @@ public class InputFile {
         return fields;
     }
 
-    private static Population populationFromCSV(String[] f) {
+    private static Population populationFromCSV(String[] f, int newDays) {
         String name = f[1];
         String responsible = f[2];
         int days = Integer.parseInt(f[3].trim());
-        return new Population(name, responsible, days);
+        if (newDays != 0 && isOldDays(days)) {
+            days = newDays;               // dias entrega 1 remplazados por los nuevos
+        }
     }
 
     private static Mouse mouseFromCSV(String[] f) {

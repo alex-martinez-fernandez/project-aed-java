@@ -63,11 +63,23 @@ public class Main {
         }
         File file = new File(path);
         try {
-            Population loaded = InputFile.getPopulationFromFile(file);
-            //Estas dos lineas solo se ejecutan si getPopulationFromFile ha terminado sin errores.
+            // un fichero de la primera entrega puede tener dias invalidos
+            // despues los dias son pedidos
+            int newDays = 0;                                   // 0: guardamos los dias del fichero
+            int fileDays = InputFile.readDays(file);
+            if (InputFile.isOldDays(fileDays)) {
+                newDays = InputKeyboard.readNewDays(fileDays);
+                if (newDays == 0) {
+                    OutputKeyboard.showMessage("Load cancelled. The active population has not changed.");
+                    return;
+                }
+            }
+            Population loaded = InputFile.getPopulationFromFile(file, newDays);
+            //Estas lineas solo se ejecutan si getPopulationFromFile ha terminado sin errores.
             population = loaded;
             currentFile = file;
-            modified = false;
+            // con los nuevos dias el fichero es diferente a alterior hasta que el usuario lo guarde
+            modified = (newDays != 0);
             OutputKeyboard.showMessage("Population " + population.getName() + " loaded: "
                     + population.getNumMice() + " mice.");
         } catch (FileNotFoundException e) {     // priero la excepcion hija y despues la del padre
