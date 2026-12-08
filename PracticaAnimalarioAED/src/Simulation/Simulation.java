@@ -111,6 +111,28 @@ public class Simulation {
         return chosen;
     }
 
+    public static List<Simulation> repeat(Population registered, int numCycles, int repetitions, long firstSeed) {
+        List<Simulation> results = new ArrayList<>();
+        for (int i = 0; i < repetitions; i++) {
+            Simulation sim = new Simulation(new Random(firstSeed + i));
+            sim.run(registered, numCycles);
+            results.add(sim);
+        }
+        return results;
+    }
+
+    public static List<Simulation> repeat(DataPopulation data, int repetitions, long firstSeed) {
+        int numCycles = data.getDays() / Population.CYCLE_DAYS;
+        List<Simulation> results = new ArrayList<>();
+        for (int i = 0; i < repetitions; i++) {
+            Random random = new Random(firstSeed + i);
+            Simulation sim = new Simulation(random);
+            sim.run(new Population(data, random), numCycles);
+            results.add(sim);
+        }
+        return results;
+    }
+
     public List<CycleStats> getCycles() { return cycles; }
 
     public boolean isTruncated() { return truncated; }

@@ -1,11 +1,13 @@
 package LabMouses;
 
 import FileManager.*;
+import Simulation.*;
 
 import java.io.File;
 import java.io.IOException;
 import java.io.FileNotFoundException;
 import java.time.LocalDate;
+import java.util.List;
 
 
 public class Main {
@@ -47,6 +49,7 @@ public class Main {
                 case 9 -> saveAs();
                 case 10 -> modifyPopulation();
                 case 11 -> configureVirtualPopulation();
+                case 12 -> simulate();
                 default -> OutputKeyboard.showMessage("Invalid option.");
             }
         } while (option != 0);
@@ -267,6 +270,36 @@ public class Main {
             // getMouse throws it when the id doesn't exist
             OutputKeyboard.showMessage("There is no mouse with the reference " + id + ".");
         }
+    }
+
+    private static void simulate() {
+        int source = InputKeyboard.readInt("Simulate: 1. Registered population   2. Virtual population: ");
+        if (source == 1 && !checkPopulation(false)) {
+            return;
+        }
+        if (source == 2 && dataPopulation == null) {
+            OutputKeyboard.showMessage("There is no virtual population. Configure it first (option 11).");
+            return;
+        }
+        if (source != 1 && source != 2) {
+            OutputKeyboard.showMessage("Invalid option.");
+            return;
+        }
+        int repetitions = InputKeyboard.readInt("Number of repetitions (1-100): ");
+        if (repetitions < 1 || repetitions > 100) {
+            OutputKeyboard.showMessage("The number of repetitions must be between 1 and 100.");
+            return;
+        }
+        long seed = InputKeyboard.readInt("Seed of the first repetition (an integer): ");
+
+        List<Simulation> results;
+        if (source == 1) {
+            int cycles = population.getDaysInLab() / Population.CYCLE_DAYS;
+            results = Simulation.repeat(population, cycles, repetitions, seed);
+        } else {
+            results = Simulation.repeat(dataPopulation, repetitions, seed);
+        }
+        OutputKeyboard.showSimulation(results, seed);
     }
 
     /**

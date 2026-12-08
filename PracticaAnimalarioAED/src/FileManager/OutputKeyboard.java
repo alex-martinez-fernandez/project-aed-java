@@ -1,5 +1,10 @@
 package FileManager;
 import LabMouses.*;
+import Simulation.*;
+
+import java.util.List;
+
+
 
 /**
  * Shows information on the screen: menus, mice and messages.
@@ -40,6 +45,7 @@ public class OutputKeyboard {
         System.out.println("9. Save as");
         System.out.println("10. Modify population data");
         System.out.println("11. Configure virtual population");
+        System.out.println("12. Run Simulation");
     }
 
 
@@ -90,6 +96,78 @@ public class OutputKeyboard {
         System.out.println("Chromosome 2: " + m.getCr2().getType() + " mutated: " + yesNo(m.getCr2().isMutated()));
         System.out.println("Sterile:      " + yesNo(m.isSterile()));
         System.out.println("Polygamous:   " + yesNo(m.isPolygamous()));
+    }
+
+    public static void showSimulation(List<Simulation> results, long firstSeed) {
+        System.out.println();
+        System.out.println("Seeds used: " + firstSeed + " to " + (firstSeed + results.size() - 1)
+                + " (one per repetition, consecutive)");
+
+        //repeticiones
+        Simulation first = results.get(0);
+        System.out.println();
+        System.out.println("Repetition 1 (seed " + firstSeed + ")");
+        System.out.println("Cycle\tTotal\tMales\t\tFemales\t\tM sterile\tM polygamous\tM fertile"
+                + "\tF no mutation\tF one X\t\tF two X");
+        for (CycleStats c : first.getCycles()) {
+            String line = c.getCycle() + "\t" + c.getTotal()
+                    + "\t" + cell(c.getMales(), c.getTotal())
+                    + "\t" + cell(c.getFemales(), c.getTotal())
+                    + "\t" + cell(c.getMalesSterile(), c.getMales())
+                    + "\t" + cell(c.getMalesPolygamous(), c.getMales())
+                    + "\t" + cell(c.getMalesNormal(), c.getMales())
+                    + "\t" + cell(c.getFemalesNoMutation(), c.getFemales())
+                    + "\t" + cell(c.getFemalesOneMutation(), c.getFemales())
+                    + "\t" + cell(c.getFemalesSterile(), c.getFemales());
+            if (c.getMales() == 0) {
+                line += "  (no males)";
+            }
+            if (c.getFemales() == 0) {
+                line += "  (no females)";
+            }
+            System.out.println(line);
+        }
+        if (first.isTruncated()) {
+            System.out.println("Truncated by the safety limit of " + Simulation.MAX_INDIVIDUALS + " individuals.");
+        }
+
+        int completed = 0;
+        int truncated = 0;
+        long sum = 0;
+        int min = Integer.MAX_VALUE;
+        int max = Integer.MIN_VALUE;
+        System.out.println();
+        for (int i = 0; i < results.size(); i++) {
+            Simulation r = results.get(i);
+            String line = "Repetition " + (i + 1) + " (seed " + (firstSeed + i) + "): final size " + r.getFinalSize();
+            if (r.isTruncated()) {
+                line += " - TRUNCATED";
+                truncated++;
+            } else {
+                completed++;
+                sum += r.getFinalSize();
+                min = Math.min(min, r.getFinalSize());
+                max = Math.max(max, r.getFinalSize());
+            }
+            System.out.println(line);
+        }
+        System.out.println();
+        System.out.println("Completed repetitions: " + completed + ", truncated: " + truncated);
+        if (completed == 0) {
+            System.out.println("No repetition finished: a complete final summary can't be given.");
+        } else {
+            double average = (double) sum / completed;
+            System.out.println("Final population of the completed repetitions: average " + oneDecimal(average)
+                    + ", minimum " + min + ", maximum " + max);
+        }
+    }
+
+    private static String cell(int n, int whole) {
+        return n + " (" + oneDecimal(CycleStats.percent(n, whole)) + "%)";
+    }
+
+    private static double oneDecimal(double value) {
+        return Math.round(value * 10) / 10.0;
     }
 
     /** Shows a message. */

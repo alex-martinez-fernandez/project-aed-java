@@ -114,4 +114,19 @@ public class SimulationTest {
         assertTrue(run(p, 2, 1).getFinalSize() > 2);
         assertEquals(2, p.getNumMice());
     }
+
+    @Test
+    @DisplayName("Las repeticiones usan semillas consecutivas y se pueden reproducir")
+    void repetitions() {
+        DataPopulation data = new DataPopulation(40, 50, 10, 50, 10, 225);
+        List<Simulation> a = Simulation.repeat(data, 3, 100);
+        List<Simulation> b = Simulation.repeat(data, 3, 100);
+        assertEquals(3, a.size());
+        for (int i = 0; i < 3; i++) {
+            assertEquals(a.get(i).getFinalSize(), b.get(i).getFinalSize());
+            assertEquals(6, a.get(i).getCycles().size());     // 225 days = 5 cycles + cycle 0
+        }
+        // the repetition with seed 101 is the second one of a run that starts in 100
+        assertEquals(a.get(1).getFinalSize(), Simulation.repeat(data, 1, 101).get(0).getFinalSize());
+    }
 }

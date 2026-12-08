@@ -1,7 +1,6 @@
 package Simulation;
 
-import LabMouses.Mouse;
-import LabMouses.Sex;
+import LabMouses.*;
 
 import java.util.List;
 
