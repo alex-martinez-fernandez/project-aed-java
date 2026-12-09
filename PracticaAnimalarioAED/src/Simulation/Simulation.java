@@ -6,19 +6,43 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * One repetition of the Monte Carlo simulation of a population.
+ * All the random decisions use the same Random, received from outside, so
+ * with the same seed the result is always the same. Use one object per
+ * repetition. The simulation never reads or prints anything, so it can be
+ * run from the tests without the menus.
+ */
 public class Simulation {
 
 
+    /** Safety limit: maximum number of individuals in one repetition. */
     public static final int MAX_INDIVIDUALS = 20000;
 
     private final Random random;
+    /** Counts at cycle 0 and at the end of each complete cycle. */
     private final List<CycleStats> cycles = new ArrayList<>();
     private boolean truncated = false;
 
+    /** @param random random generator of this repetition (with a seed, the result can be repeated) */
     public Simulation(Random random) {
         this.random = random;
     }
 
+    /**
+     * Runs the simulation. The mice of the initial population are copied as
+     * virtual mice (only sex and chromosomes), so the registered population
+     * and its CSV are never changed. All of them are adults at the start.
+     * Maturity is controlled with two lists: adults can reproduce; young were
+     * born in the previous cycle and can't yet. At the end of each cycle the
+     * young become adults and the newborns become the young, so a mouse born
+     * in cycle k reproduces from cycle k + 2. If the population plus the new
+     * litter would be more than MAX_INDIVIDUALS, the repetition stops without
+     * adding the litter and it is marked as truncated.
+     *
+     * @param initial   registered or virtual population (it can be empty)
+     * @param numCycles number of cycles of 45 days
+     */
     public void run(Population initial, int numCycles) {
         cycles.clear();
         truncated = false;
@@ -44,6 +68,11 @@ public class Simulation {
         }
     }
 
+    /**
+     * Forms the families of a cycle: separates the adults into males, females
+     * and fertile males (possible fathers for the females of a sterile male),
+     * forms the groups and decides the kind of each family.
+     */
     List<Family> formFamilies(List<Mouse> adults) {
         List<Mouse> males = new ArrayList<>();
         List<Mouse> females = new ArrayList<>();
@@ -67,6 +96,15 @@ public class Simulation {
         return families;
     }
 
+    /**
+     * While there is at least one free male and one free female: a random male
+     * takes a random female. If the male is polygamous, a number 0-9 is drawn:
+     * with less than 5 the family closes; otherwise another female joins (if
+     * any is left) and it repeats. The chosen mice are removed from the lists
+     * (without replacement), so a mouse is in one family at most.
+     *
+     * @return the groups: in each one, the male first and then his females
+     */
     List<List<Mouse>> formGroups(List<Mouse> males, List<Mouse> females) {
         List<List<Mouse>> groups = new ArrayList<>();
         while (!males.isEmpty() && !females.isEmpty()) {
@@ -84,6 +122,10 @@ public class Simulation {
         return groups;
     }
 
+    /**
+     * Decides which kind of family a group is. The order matters: if all the
+     * females are sterile, nobody reproduces whatever the male.
+     */
     static Family createFamily(Mouse male, List<Mouse> females, List<Mouse> fertileMales) {
         boolean allSterile = true;
         for (Mouse female : females) {
@@ -103,6 +145,11 @@ public class Simulation {
         return new RegularFamily(male, females.get(0));
     }
 
+    /**
+     * Removes a random mouse from the list and returns it. The last mouse is
+     * moved to the free position (like the delete of the Entrega 1), so it is
+     * O(1) and the order of the list doesn't matter.
+     */
     private Mouse takeRandom(List<Mouse> list) {
         int i = random.nextInt(list.size());
         Mouse chosen = list.get(i);
@@ -111,6 +158,12 @@ public class Simulation {
         return chosen;
     }
 
+    /**
+     * Repeats the simulation of the registered population. Repetition i
+     * (0, 1, 2...) uses the seed firstSeed + i.
+     *
+     * @return a new list with one finished Simulation per repetition
+     */
     public static List<Simulation> repeat(Population registered, int numCycles, int repetitions, long firstSeed) {
         List<Simulation> results = new ArrayList<>();
         for (int i = 0; i < repetitions; i++) {
@@ -121,6 +174,12 @@ public class Simulation {
         return results;
     }
 
+    /**
+     * Overload: repeats the simulation of a virtual population. Each repetition
+     * creates its own initial population with its seed (firstSeed + i).
+     *
+     * @return a new list with one finished Simulation per repetition
+     */
     public static List<Simulation> repeat(DataPopulation data, int repetitions, long firstSeed) {
         int numCycles = data.getDays() / Population.CYCLE_DAYS;
         List<Simulation> results = new ArrayList<>();
@@ -138,10 +197,19 @@ public class Simulation {
     public boolean isTruncated() { return truncated; }
 
 
+    /** @return number of individuals at the end of the last cycle calculated */
     public int getFinalSize() {
         return cycles.get(cycles.size() - 1).getTotal();
     }
 
+    /**
+     * Creates the litter of one female, used by the families: draws the number
+     * of pups from the table of the family and creates each pup.
+     *
+     * @param sizes    possible number of pups
+     * @param percents probability (%) of each size; they add up to 100
+     * @return a new list with the pups
+     */
     public static List<Mouse> litter(Mouse father, Mouse mother, int[] sizes, int[] percents, Random random) {
         List<Mouse> pups = new ArrayList<>(); // lista vacia para las crias
         int n = litterSize(sizes, percents, random); // sortean cuantas nacen
@@ -152,6 +220,11 @@ public class Simulation {
     }
 
 
+    /**
+     * Draws a litter size: a number from 0 to 99 is chosen and the percentages
+     * are added until the sum is bigger than the number, so each size comes
+     * out with the probability of the table.
+     */
     public static int litterSize(int[] sizes, int[] percents, Random random) {
         int r = random.nextInt(100);
         int accumulated = 0;
@@ -164,6 +237,11 @@ public class Simulation {
         return sizes[sizes.length - 1];
     }
 
+    /**
+     * Creates a pup. 50 % the X or the Y of the father, 50 % one of the two X
+     * of the mother. If the father gives his X it is a female (XX); if he gives
+     * his Y, a male (XY). The chromosomes keep their mutations.
+     */
     public static Mouse makePup(Mouse father, Mouse mother, Random random) {
         // 50 %: the father gives his X (cr1) or his Y (cr2)
         Chromosome fromFather;

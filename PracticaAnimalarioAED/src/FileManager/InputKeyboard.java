@@ -98,6 +98,13 @@ public class InputKeyboard {
         return new Chromosome(type, mutated);
     }
 
+    /**
+     * Used when a file of the Entrega 1 has days that are not valid any more.
+     * Asks for new days until they are valid, or 0 to cancel.
+     *
+     * @param oldDays days written in the file
+     * @return the new days (multiple of 45 between 45 and 630), or 0 if the user cancels
+     */
     public static int readNewDays(int oldDays) {
         System.out.println("The file has " + oldDays + " days in the lab, which is not valid any more.");
         while (true) {
@@ -110,6 +117,7 @@ public class InputKeyboard {
         }
     }
 
+    /** Asks how to sort the list of mice. Anything else than 1, 2 or 3 is asked again. */
     public static SortCriterion readSortCriterion() {
         System.out.println("Sort by: 1. Reference   2. Birth date (oldest first)   3. Weight (heaviest first)");
         while (true) {
@@ -126,6 +134,11 @@ public class InputKeyboard {
         }
     }
 
+    /**
+     * Asks for the values of a virtual population (NR, M, ME, MP, HE, days).
+     *
+     * @throws IllegalArgumentException if a value is out of its range
+     */
     public static DataPopulation getDataPopulationFromKeyboard() {
         int nr = readInt("NR, initial number of mice (1-" + DataPopulation.MAX_INITIAL_MICE + "): ");
         int m = readInt("M, % of males (0-100): ");

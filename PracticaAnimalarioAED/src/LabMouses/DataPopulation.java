@@ -1,5 +1,12 @@
 package LabMouses;
 
+/**
+ * Values that define a virtual population (option 11): the initial number of
+ * mice, the probabilities of each sex and mutation, and the days to simulate.
+ * It only stores and checks the values; the mice are created by the overloaded
+ * constructor {@link Population#Population(DataPopulation, java.util.Random)}.
+ * The percentages are probabilities for each mouse, not exact proportions.
+ */
 public class DataPopulation {
 
     public static final int MAX_INITIAL_MICE = 200;
@@ -11,6 +18,17 @@ public class DataPopulation {
     private final int femaleSterilePercent;  // HE: each X of a female mutated
     private final int days;
 
+    /**
+     * Creates the values of a virtual population after checking them.
+     *
+     * @param numMice              NR: initial number of mice, 1 to 200
+     * @param malePercent          M: probability (%) of being a male
+     * @param maleSterilePercent   ME: probability (%) that the X of a male is mutated
+     * @param malePolygamyPercent  MP: probability (%) that the Y of a male is mutated
+     * @param femaleSterilePercent HE: probability (%) that each X of a female is mutated
+     * @param days                 days to simulate; a multiple of 45 between 45 and 630
+     * @throws IllegalArgumentException if a value is out of its range
+     */
     public DataPopulation(int numMice, int malePercent, int maleSterilePercent,
                           int malePolygamyPercent, int femaleSterilePercent, int days) {
         if (numMice < 1 || numMice > MAX_INITIAL_MICE) {

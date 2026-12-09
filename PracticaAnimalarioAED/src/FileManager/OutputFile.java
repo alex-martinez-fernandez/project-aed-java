@@ -7,6 +7,11 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
+/**
+ * Writes a population and its mice to a CSV file (UTF-8, fields separated by
+ * ';'). It defines the format of the file: delimiter, header and columns.
+ * It never talks with the user: errors are thrown to Main.
+ */
 public class OutputFile {
 
     /** Character that separates the fields. InputFile uses the same one. */

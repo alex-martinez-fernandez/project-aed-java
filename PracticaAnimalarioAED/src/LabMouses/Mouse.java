@@ -16,8 +16,21 @@ public class Mouse {
     public static final double MAX_TEMPERATURE = 45.0;
 
     public static final String VIRTUAL_PREFIX = "V";
+    /** Number of virtual mice created, to give each one a different code (V1, V2...). */
     private static int virtualCount = 0;
 
+    /**
+     * Creates a virtual mouse, used in the simulation: overload of the
+     * constructor with only the sex and the chromosomes. It has no birth date,
+     * weight or temperature, and it gets an automatic code (V1, V2...).
+     * The pups of the simulation are created with it, receiving the
+     * chromosomes inherited from their parents.
+     *
+     * @param sex sex of the mouse; must not be {@code null}
+     * @param cr1 first sex chromosome; must be an X chromosome
+     * @param cr2 second sex chromosome; Y for a male, X for a female
+     * @throws IllegalArgumentException if the chromosomes don't match the sex
+     */
     public Mouse(Sex sex, Chromosome cr1, Chromosome cr2) {
         validateChromosomes(sex, cr1, cr2);
         virtualCount++;
@@ -31,11 +44,22 @@ public class Mouse {
         this.cr2 = cr2;
     }
 
+    /**
+     * Creates a virtual mouse from its sex and its mutations (another overload).
+     * The types of the chromosomes come from the sex (XY or XX), so an
+     * impossible configuration can't be created.
+     *
+     * @param sex        sex of the mouse; must not be {@code null}
+     * @param mutationX1 {@code true} if the first X is mutated
+     * @param mutation2  {@code true} if the second chromosome (Y of a male,
+     *                   second X of a female) is mutated
+     */
     public Mouse(Sex sex, boolean mutationX1, boolean mutation2) {
         this(sex, new Chromosome(ChromosomeType.X, mutationX1),
                 new Chromosome(sex == Sex.Male ? ChromosomeType.Y : ChromosomeType.X, mutation2));
     }
 
+    /** @return {@code true} if it is a virtual mouse (it has no birth date) */
     public boolean isVirtual() {
         return birthDate == null;
     }
@@ -121,16 +145,25 @@ public class Mouse {
         this.mouseId = mouseId.trim();
     }
 
+    /**
+     * @param weight new weight in grams; must be positive
+     * @throws IllegalArgumentException if the weight is not valid (nothing changes)
+     */
     public void setWeight(int weight) {
         validateWeight(weight);
         this.weight = weight;
     }
 
+    /**
+     * @param temperature new temperature, between {@link #MIN_TEMPERATURE} and {@link #MAX_TEMPERATURE}
+     * @throws IllegalArgumentException if the temperature is not valid (nothing changes)
+     */
     public void setTemperature(float temperature) {
         validateTemperature(temperature);
         this.temperature = temperature;
     }
 
+    /** @param observations new observations; {@code null} is stored as an empty text */
     public void setObservations(String observations) {
         this.observations = (observations == null) ? "" : observations;
     }

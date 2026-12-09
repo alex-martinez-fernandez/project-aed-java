@@ -4,6 +4,11 @@ import LabMouses.*;
 
 import java.util.List;
 
+/**
+ * State of a simulated population at the end of a cycle (cycle 0 = start).
+ * The groups of males and of females are exclusive: a male with both
+ * mutations is only counted as sterile.
+ */
 public class CycleStats {
 
     private final int cycle;
@@ -18,12 +23,17 @@ public class CycleStats {
     private int femalesSterile;       // both X mutated
 
 
+    /**
+     * Counts all the individuals of the population: the adults and the young
+     * mice that can't reproduce yet.
+     */
     CycleStats(int cycle, List<Mouse> adults, List<Mouse> young) {
         this.cycle = cycle;
         count(adults);
         count(young);
     }
 
+    /** Adds the mice of a list to the counters of their sex and group. */
     private void count(List<Mouse> mice) {
         for (Mouse m : mice) {
             total++;
@@ -56,6 +66,7 @@ public class CycleStats {
         }
     }
 
+    /** Percentage of part over whole; 0 if whole is 0 (no individuals of that group). */
     public static double percent(int part, int whole) {
         if (whole == 0) {
             return 0;                          // avoids dividing by 0

@@ -49,6 +49,7 @@ public class OutputKeyboard {
     }
 
 
+    /** Shows the submenu to modify the name, the person in charge and the days of the population. */
     public static void showModifyPopulationMenu(Population population) {
         System.out.println();
         System.out.println("Modifying population " + population.getName()
@@ -98,6 +99,15 @@ public class OutputKeyboard {
         System.out.println("Polygamous:   " + yesNo(m.isPolygamous()));
     }
 
+    /**
+     * Shows the result of a simulation: the seeds used, the table of the first
+     * repetition cycle by cycle (columns separated with tabs), the final size
+     * of each repetition, and the average, minimum and maximum of the
+     * repetitions that were not truncated.
+     *
+     * @param results   one finished Simulation per repetition, in order
+     * @param firstSeed seed of the first repetition (repetition i uses firstSeed + i)
+     */
     public static void showSimulation(List<Simulation> results, long firstSeed) {
         System.out.println();
         System.out.println("Seeds used: " + firstSeed + " to " + (firstSeed + results.size() - 1)
@@ -162,15 +172,21 @@ public class OutputKeyboard {
         }
     }
 
+    /** "n (p%)": a number and its percentage over whole. */
     private static String cell(int n, int whole) {
         return n + " (" + oneDecimal(CycleStats.percent(n, whole)) + "%)";
     }
 
+    /** Rounds a number to one decimal: 56.4387 -> 56.4 */
     private static double oneDecimal(double value) {
         return Math.round(value * 10) / 10.0;
     }
 
 
+    /**
+     * Shows the mice in the order of the list: the code and, when the list is
+     * sorted by birth date or weight, the value used to sort.
+     */
     public static void showSortedMice(List<Mouse> mice, SortCriterion criterion) {
         for (Mouse m : mice) {
             if (criterion == SortCriterion.BIRTH_DATE) {

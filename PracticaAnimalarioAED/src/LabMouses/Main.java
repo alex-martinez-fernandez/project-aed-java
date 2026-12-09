@@ -10,17 +10,31 @@ import java.time.LocalDate;
 import java.util.List;
 
 
+/**
+ * Entry point of the program. It shows the menu in a loop, keeps the state
+ * of the program (active population, its file, the unsaved changes and the
+ * last virtual population) and runs the option chosen by the user.
+ * It never reads the keyboard or prints directly: it uses InputKeyboard and
+ * OutputKeyboard.
+ */
 public class Main {
 
+    /** Active registered population, or {@code null} if there is none. */
     private static Population population = null;
 
     private static File currentFile = null; // fichero asociado a poblacion activa ( donde se guardo o abrio por ultima vez)
 
+    /** Values of the last virtual population configured (option 11), or {@code null}. Not saved in the CSV. */
     private static DataPopulation dataPopulation = null;
 
+    /** {@code true} when the active population has changes that are not saved in its file. */
     private static boolean modified = false;
 
 
+    /**
+     * Shows the main menu until the user chooses 0. Before exiting, it asks
+     * for confirmation if there are unsaved changes.
+     */
     public static void main(String[] args) {
         int option;
         do {
@@ -54,6 +68,12 @@ public class Main {
             }
         } while (option != 0);
     }
+    /**
+     * Option 1: loads a population from a CSV file. If the file has days of
+     * the Entrega 1 that are not valid now, it asks for new days first (0
+     * cancels the load). The active population is only replaced if the whole
+     * file is correct, so a failed or cancelled load never changes it.
+     */
     private static void openPopulation() {
         if (!confirmDiscardChanges()) return;
         String path = InputKeyboard.readText("File to open: ").trim();
@@ -92,6 +112,10 @@ public class Main {
     }
 
 
+    /**
+     * Option 2: asks for the data of a new empty population, which becomes the
+     * active one. It has no file yet.
+     */
     private static void createPopulation() {
         if (!confirmDiscardChanges()) return;
         try {
@@ -119,12 +143,20 @@ public class Main {
             OutputKeyboard.showMessage("Mouse not added: " + e.getMessage());
         }
     }
+    /**
+     * Option 4: asks for the sort criterion and shows the mice sorted.
+     * The population itself is not changed.
+     */
     private static void listMice() {
         if (!checkPopulation(true)) return;      // true: it needs at least one mouse
         SortCriterion criterion = InputKeyboard.readSortCriterion();
         OutputKeyboard.showSortedMice(population.getMiceSortedBy(criterion), criterion);
     }
     //Error te cargas el encapsulamiento con public
+    /**
+     * Option 5: asks for a reference code and removes that mouse. If there is
+     * no mouse with that code, nothing changes.
+     */
     private static void deleteMouse() {
         if (!checkPopulation(true)) return;
         String id = InputKeyboard.readText("Reference code of the mouse to delete: ").trim();
@@ -249,6 +281,10 @@ public class Main {
         } while (option != 0);
     }
 
+    /**
+     * Option 11: asks for the values of a virtual population. If they are
+     * valid they replace the previous ones; if not, the previous ones are kept.
+     */
     private static void configureVirtualPopulation() {
         try {
             dataPopulation = InputKeyboard.getDataPopulationFromKeyboard();
@@ -274,6 +310,7 @@ public class Main {
         return newMouse;
     }
 
+    /** Option 7: asks for a reference code and shows all the data of that mouse. */
     private static void showMouse() {
         if (!checkPopulation(true)) return;
         String id = InputKeyboard.readText("Reference code: ").trim();
@@ -285,6 +322,12 @@ public class Main {
         }
     }
 
+    /**
+     * Option 12: runs the simulation from the registered population or from
+     * the virtual population, with the number of repetitions and the first
+     * seed given by the user, and shows the results. The simulation works with
+     * copies, so the registered population and its file are never changed.
+     */
     private static void simulate() {
         int source = InputKeyboard.readInt("Simulate: 1. Registered population   2. Virtual population: ");
         if (source == 1 && !checkPopulation(false)) {

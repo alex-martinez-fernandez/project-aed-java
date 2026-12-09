@@ -6,9 +6,15 @@ import java.util.Random;
 
 
 
+/**
+ * Population of laboratory mice: a name, a person in charge, the days in the
+ * lab and its mice. It never allows two mice with the same reference code,
+ * and its data is always valid (it is checked in the constructors and setters).
+ */
 public class Population {
 
 
+    /** One reproduction cycle lasts 45 days: the days in the lab are a multiple of it. */
     public static final int CYCLE_DAYS = 45;
     public static final int MIN_DAYS = CYCLE_DAYS;        // 1 cycle
     public static final int MAX_DAYS = 14 * CYCLE_DAYS;   // 14 cycles = 630 days
@@ -17,8 +23,25 @@ public class Population {
     private int daysInLab;
 
 
+    /**
+     * Mice of the population. Key: reference code, value: the mouse.
+     * A Map finds, adds and removes a mouse by its code in O(1) on average
+     * (the array of the Entrega 1 was O(n)), and its keys can't be repeated.
+     * LinkedHashMap (and not HashMap) also keeps the order in which the mice
+     * were added, so the list and the CSV keep the order of the file and the
+     * simulation can be repeated with the same seed.
+     */
     private final Map<String, Mouse> mice = new LinkedHashMap<>();
 
+    /**
+     * Creates a virtual population (overload of the constructor that receives
+     * the probabilities). It creates NR virtual mice: each one is a male with
+     * probability M/100; a male gets each mutation independently (ME/100 and
+     * MP/100), and a female gets the mutation in each X separately (HE/100).
+     *
+     * @param data   values of the virtual population (NR, M, ME, MP, HE, days)
+     * @param random random generator; with the same seed, the same mice
+     */
     public Population(DataPopulation data, Random random) {
         this("Virtual population", "Simulation", data.getDays());
         for (int i = 0; i < data.getNumMice(); i++) {
@@ -58,6 +81,13 @@ public class Population {
         this.daysInLab = daysInLab;
     }
 
+    /**
+     * Adds a mouse to the population. O(1) on average.
+     *
+     * @param mouse mouse to add; must not be {@code null}
+     * @throws IllegalArgumentException if the mouse is {@code null} or there is
+     *                                  already a mouse with the same reference code
+     */
     public void addMouse(Mouse mouse) {
         if (mouse == null) {
             throw new IllegalArgumentException("The mouse can't be null");
@@ -68,6 +98,12 @@ public class Population {
         mice.put(mouse.getMouseId(), mouse);
     }
 
+    /**
+     * Removes a mouse from the population. O(1) on average.
+     *
+     * @param mouseId reference code of the mouse to remove
+     * @throws IllegalArgumentException if there is no mouse with that reference code
+     */
     public void deleteMouse(String mouseId) {
         if (mouseId == null || mice.remove(mouseId) == null) {   // remove returns null if the key is not there
             throw new IllegalArgumentException("There is no mouses with this id in the lab");
@@ -97,6 +133,17 @@ public class Population {
 
 
 
+    /**
+     * Changes the reference code of a mouse, checking that the new code is not
+     * used by another mouse. Changing a code to the same code is allowed.
+     * The key of the map is updated: the mouse is removed with the old code
+     * and added again with the new one.
+     *
+     * @param oldId current reference code of the mouse
+     * @param newId new reference code; must not be blank or used by another mouse
+     * @throws IllegalArgumentException if there is no mouse with {@code oldId}, or
+     *                                  the new code is blank or already used
+     */
     public void changeMouseId(String oldId, String newId) {
         Mouse mouse = getMouse(oldId);
         if (newId != null && mice.containsKey(newId.trim()) && !newId.trim().equals(mouse.getMouseId())) {
@@ -113,16 +160,28 @@ public class Population {
      * The setters use the same validations as the constructor, so the data of
      * the population is always valid. If a value is wrong, nothing is changed.
      */
+    /**
+     * @param name new name; must not be {@code null} or blank
+     * @throws IllegalArgumentException if the name is not valid (nothing changes)
+     */
     public void setName(String name) {
         validateText(name, "The name of the population should be set.");
         this.name = name.trim();
     }
 
+    /**
+     * @param responsible new person in charge; must not be {@code null} or blank
+     * @throws IllegalArgumentException if it is not valid (nothing changes)
+     */
     public void setResponsible(String responsible) {
         validateText(responsible, "The  responsible of the population should be set.");
         this.responsible = responsible.trim();
     }
 
+    /**
+     * @param daysInLab new days; a multiple of 45 between 45 and 630
+     * @throws IllegalArgumentException if the days are not valid (nothing changes)
+     */
     public void setDaysInLab(int daysInLab) {
         validateDays(daysInLab);
         this.daysInLab = daysInLab;
@@ -142,14 +201,33 @@ public class Population {
     }
 
 
+    /**
+     * @return a new array with the reference codes, in the order in which the
+     *         mice were added (empty if there are none)
+     */
     public String[] getIds() {
         return mice.keySet().toArray(new String[0]);
     }
 
+    /**
+     * Returns the mice of the population, in the order in which they were added.
+     * It is a new array, so mice can't be added or removed from outside the class.
+     *
+     * @return a new array with the mice (empty if there are none)
+     */
     public Mouse[] getMousePopulation() {
         return mice.values().toArray(new Mouse[0]);
     }
 
+    /**
+     * Returns the mice sorted by a criterion, with the insertion sort of Unit 5.
+     * The mice are copied to an array first, so the population is not changed.
+     * Insertion sort is stable and O(n) when the data is almost sorted; O(n^2)
+     * in the worst case, which is fine for the size of a registered population.
+     *
+     * @param criterion how to sort: by reference, birth date or weight
+     * @return a new list with all the mice, sorted
+     */
     public List<Mouse> getMiceSortedBy(SortCriterion criterion) {
         Mouse[] v = getMousePopulation();          // lo copiamos en un array para no cambiar el mapa
         for (int i = 1; i < v.length; i++) {        // Metodo de insercion
@@ -164,6 +242,13 @@ public class Population {
         return List.of(v);
     }
 
+    /**
+     * Compares two mice with a criterion: first by the criterion (birth date,
+     * oldest first; weight, heaviest first) and, if they are equal or the
+     * criterion is the reference, by the reference code (A to Z).
+     *
+     * @return negative if a goes before b, positive if a goes after b, 0 if equal
+     */
     private static int compare(Mouse a, Mouse b, SortCriterion criterion) {
         int result = 0;
         if (criterion == SortCriterion.BIRTH_DATE) {
@@ -186,6 +271,11 @@ public class Population {
             throw new IllegalArgumentException(field + " cannot  be empty");
         }
     }
+    /**
+     * Tells if a number of days is valid for a population: a multiple of
+     * {@link #CYCLE_DAYS} between {@link #MIN_DAYS} and {@link #MAX_DAYS}.
+     * It is also used by DataPopulation and InputFile, so the rule is written once.
+     */
     public static boolean isValidDays(int days) {
         return days >= MIN_DAYS && days <= MAX_DAYS && days % CYCLE_DAYS == 0;
     }

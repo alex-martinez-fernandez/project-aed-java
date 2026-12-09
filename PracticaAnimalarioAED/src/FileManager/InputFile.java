@@ -11,15 +11,34 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
 
+/**
+ * Reads a population from a CSV file and checks it. It never talks with the
+ * user: errors are thrown to Main. If any line is wrong, no population is
+ * returned, so the active population of the program is not changed.
+ */
 public class InputFile {
 
+    /** Limits of the days in the lab in the first part of the project (Entrega 1). */
     public static final int OLD_MIN_DAYS = 1;
     public static final int OLD_MAX_DAYS = 269;
 
+    /**
+     * Tells if some days were valid in the Entrega 1 (1-269) but are not valid
+     * now (multiple of 45 between 45 and 630). For example, 30.
+     */
     public static boolean isOldDays(int days) {
         return !Population.isValidDays(days) && days >= OLD_MIN_DAYS && days <= OLD_MAX_DAYS;
     }
 
+    /**
+     * Reads only the days in the lab of a file (the POBLACION row, after the
+     * header), so Main can know if it must ask for new days before loading it.
+     *
+     * @param file CSV file
+     * @return the days of the file, or 0 if the file doesn't start as expected
+     *         (then getPopulationFromFile will explain the error)
+     * @throws IOException if the file can't be read
+     */
     public static int readDays(File file) throws IOException {
         try (BufferedReader br = new BufferedReader(new FileReader(file, StandardCharsets.UTF_8))) {
             String header = br.readLine();
@@ -35,11 +54,32 @@ public class InputFile {
         }
     }
 
+    /**
+     * Reads a population keeping the days of the file. A file of the
+     * Entrega 1 with days that are not valid any more is rejected.
+     *
+     * @param file CSV file
+     * @return the population of the file, with its mice
+     * @throws IOException              if the file can't be read
+     * @throws IllegalArgumentException if the file is not valid
+     */
     public static Population getPopulationFromFile(File file) throws IOException {
         return getPopulationFromFile(file, 0);
     }
 
 
+    /**
+     * Reads a population from a CSV file (overload used for the files of the
+     * Entrega 1). If the days of the file are old days (see isOldDays) and
+     * newDays is not 0, the population is created with newDays. The file is
+     * not changed.
+     *
+     * @param file    CSV file
+     * @param newDays days to use instead of the old days of the file; 0 to keep them
+     * @return the population of the file, with its mice
+     * @throws IOException              if the file can't be read
+     * @throws IllegalArgumentException if the file is not valid
+     */
     public static Population getPopulationFromFile(File file, int newDays) throws IOException {
         // asi no nos tenemos que preocupar de cerrarla.
         try (BufferedReader br = new BufferedReader(new FileReader(file, StandardCharsets.UTF_8))) {
@@ -78,6 +118,13 @@ public class InputFile {
         }
     }
 
+    /**
+     * Divides a line into its 13 fields, reading it character by character.
+     * It doesn't use line.split, because split removes the empty fields at
+     * the end of the line.
+     *
+     * @throws IllegalArgumentException if the line doesn't have exactly 13 fields
+     */
     private static String[] splitCSV(String line) { //si utilizasemos line.split eliminaria los campos vacios
         //fields se usa como array que guarda todos los campos
         String[] fields = new String[OutputFile.NUM_COLUMNS];
@@ -109,6 +156,10 @@ public class InputFile {
         return fields;
     }
 
+    /**
+     * Creates the population of a POBLACION row. The constructor of Population
+     * checks the data.
+     */
     private static Population populationFromCSV(String[] f, int newDays) {
         String name = f[1];
         String responsible = f[2];
@@ -119,6 +170,13 @@ public class InputFile {
         return new Population(name, responsible, days);
     }
 
+    /**
+     * Creates the mouse of a RATON row: converts each field to its type and
+     * builds the chromosomes from the sex (MACHO: X and Y, HEMBRA: X and X).
+     * The constructor of Mouse checks all the rules.
+     *
+     * @throws IllegalArgumentException if a field is not valid
+     */
     private static Mouse mouseFromCSV(String[] f) {
         String id = f[4];
 
@@ -158,6 +216,10 @@ public class InputFile {
 
     //parseBoolean nunca tiene excepcion
 
+    /**
+     * Reads a mutation. Only "true" and "false" are accepted, because
+     * Boolean.parseBoolean never fails and would read a typo as false.
+     */
     private static boolean readBoolean(String text) {
         if (text.equals("true")) {
             return true;
