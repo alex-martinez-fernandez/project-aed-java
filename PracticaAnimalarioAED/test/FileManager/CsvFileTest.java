@@ -134,7 +134,7 @@ public class CsvFileTest {
         Population loaded = InputFile.getPopulationFromFile(file, 90);
         assertEquals(90, loaded.getDaysInLab());
         assertEquals(1, loaded.getNumMice());
-        
+
         assertThrows(IllegalArgumentException.class, () -> InputFile.getPopulationFromFile(file));
     }
 

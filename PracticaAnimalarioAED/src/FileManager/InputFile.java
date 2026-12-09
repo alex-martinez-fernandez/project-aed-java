@@ -116,6 +116,7 @@ public class InputFile {
         if (newDays != 0 && isOldDays(days)) {
             days = newDays;               // dias entrega 1 remplazados por los nuevos
         }
+        return new Population(name, responsible, days);
     }
 
     private static Mouse mouseFromCSV(String[] f) {
